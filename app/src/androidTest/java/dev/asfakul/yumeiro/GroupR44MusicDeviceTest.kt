@@ -23,7 +23,6 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import dev.asfakul.yumeiro.l10n.tr
 import dev.asfakul.yumeiro.network.Connectivity
 import dev.asfakul.yumeiro.online.OnlineSession
 import dev.asfakul.yumeiro.online.download.OnlineDownloads
@@ -298,7 +297,7 @@ class GroupR44MusicDeviceTest {
         val msg = AppMessages.current.value?.text.orEmpty()
         log("f message=$msg current=${vm().playbackState.value.currentTrack?.id} before=$before")
         FirstRun.shot("r44_music_f_offline")
-        assertTrue("says only downloaded songs play: $msg", msg.isNotBlank() && msg == tr(R.string.ym_offline_song, "You're offline. Only downloaded songs play now"))
+        assertTrue("says only downloaded songs play: $msg", msg.isNotBlank() && msg == "You're offline. Only downloaded songs play now")
         assertTrue("nothing started", vm().playbackState.value.currentTrack?.id != "yt:${ids[0]}")
         FirstRun.shell("svc wifi enable"); FirstRun.shell("svc data enable"); netOff = false
         log("R44MUS_RESULT_F PASS")

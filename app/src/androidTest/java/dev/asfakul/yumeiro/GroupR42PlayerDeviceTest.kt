@@ -128,6 +128,7 @@ class GroupR42PlayerDeviceTest {
     }
 
     /** A sheet taller than the screen stops well under the status bar (it used to reach the top bezel). */
+    @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
     @Test fun d_longSheetStopsUnderTheStatusBar() {
         rule.runOnUiThread { rule.activity.enableEdgeToEdge() }
         rule.setContent {

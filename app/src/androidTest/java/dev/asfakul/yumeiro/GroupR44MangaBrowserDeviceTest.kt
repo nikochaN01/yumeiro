@@ -7,7 +7,6 @@ package dev.asfakul.yumeiro
 
 import android.app.Instrumentation
 import android.content.Intent
-import android.content.IntentFilter
 import android.util.Log
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -72,8 +71,12 @@ class GroupR44MangaBrowserDeviceTest {
         val p = fake("yu_test_mgweb", "https://yumeiro-test.example/")
         SourceHub.publishManga("yu_test_mgweb_bridge", listOf(p))
         val inst = InstrumentationRegistry.getInstrumentation()
-        val filter = IntentFilter(Intent.ACTION_VIEW).apply { addCategory(Intent.CATEGORY_BROWSABLE); addCategory(Intent.CATEGORY_DEFAULT); addDataScheme("https") }
-        val monitor = Instrumentation.ActivityMonitor(filter, Instrumentation.ActivityResult(0, null), true)
+        // Catches the browser launch (and blocks it) before any activity starts.
+        val caught = java.util.concurrent.atomic.AtomicReference<Intent?>(null)
+        val monitor = object : Instrumentation.ActivityMonitor() {
+            override fun onStartActivity(intent: Intent): Instrumentation.ActivityResult? =
+                if (intent.action == Intent.ACTION_VIEW) { caught.set(intent); Instrumentation.ActivityResult(0, null) } else null
+        }
         inst.addMonitor(monitor)
         try {
             compose.setContent { Box(Modifier.fillMaxSize()) { MangaDetailScreen(providerId = p.id, url = "/title/42", title = "YuMgWeb Title", onBack = {}, onRead = { _, _ -> }) } }
@@ -84,11 +87,10 @@ class GroupR44MangaBrowserDeviceTest {
             compose.onNodeWithTag("manga_open_browser", useUnmergedTree = true).performClick()
             compose.waitForIdle()
             val deadline = System.currentTimeMillis() + 5_000
-            while (monitor.hits == 0 && System.currentTimeMillis() < deadline) Thread.sleep(50)
-            val sent = monitor.lastIntent
-            log("MGW hits=${monitor.hits} intent=${sent?.action} data=${sent?.dataString}")
-            assertEquals("the browser was not asked to open the page", 1, monitor.hits)
-            assertNotNull(sent)
+            while (caught.get() == null && System.currentTimeMillis() < deadline) Thread.sleep(50)
+            val sent = caught.get()
+            log("MGW intent=${sent?.action} data=${sent?.dataString}")
+            assertNotNull("the browser was not asked to open the page", sent)
             assertEquals(Intent.ACTION_VIEW, sent!!.action)
             assertEquals("https://yumeiro-test.example/title/42", sent.dataString)
             assertTrue(sent.hasCategory(Intent.CATEGORY_BROWSABLE))

@@ -48,13 +48,14 @@ class GroupR44TenBitDeviceTest {
         val listener = object : AnalyticsListener {
             override fun onVideoDecoderInitialized(e: AnalyticsListener.EventTime, name: String, at: Long, took: Long) { decoder = name }
         }
-        val end = System.currentTimeMillis() + 60_000
         var attached = false
-        while (System.currentTimeMillis() < end) {
-            if (!attached) inst.runOnMainSync { PlaybackSession.playerForTest?.let { it.addAnalyticsListener(listener); attached = true } }
-            val st = PlaybackDiagnostics.state.value
-            if (st.uri.contains(asset) && st.firstFrame && position() >= 2_000) break
-            Thread.sleep(250)
+        // waitUntil drives the Compose test clock (a Thread.sleep loop never let the player screen compose at all).
+        runCatching {
+            rule.waitUntil(60_000) {
+                if (!attached) inst.runOnMainSync { PlaybackSession.playerForTest?.let { it.addAnalyticsListener(listener); attached = true } }
+                val st = PlaybackDiagnostics.state.value
+                st.uri.contains(asset) && st.firstFrame && position() >= 2_000
+            }
         }
         val st = PlaybackDiagnostics.state.value
         val ok = st.uri.contains(asset) && st.firstFrame && position() >= 2_000

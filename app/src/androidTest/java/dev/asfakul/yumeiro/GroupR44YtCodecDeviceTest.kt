@@ -59,7 +59,7 @@ class GroupR44YtCodecDeviceTest {
         .setId("$n").setContent("https://invalid.example/yumeiro-r44/v$n", true)
         .setMediaFormat(fmt).setIsVideoOnly(true).setResolution("${h}p")
         .setItagItem(ItagItem.getItag(n).apply { width = w; height = h; setCodec(codec); bitrate = h * 2_000 }).build()
-    private fun chips(prefix: String) = rule.onAllNodes(SemanticsMatcher("chip") { n -> n.config.getOrElse(SemanticsProperties.TestTag) { "" }.startsWith(prefix) }, true)
+    private fun chips(prefix: String) = rule.onAllNodes(SemanticsMatcher("chip") { n -> n.config.getOrElse(SemanticsProperties.TestTag) { "" }.startsWith(prefix) }, false)
         .fetchSemanticsNodes().map { n -> Triple(n.config.getOrElse(SemanticsProperties.TestTag) { "" }, n.config.getOrElse(SemanticsProperties.Text) { emptyList() }.joinToString { it.text }, n.config.getOrElse(SemanticsProperties.Selected) { false }) }
 
     @After fun tearDown() {

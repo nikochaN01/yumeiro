@@ -1,0 +1,277 @@
+{
+ "version": 1,
+ "generated": "2026-12-08T08:10:48Z",
+ "items": [
+  {
+   "id": "ext-cde6342d56",
+   "kind": "extension",
+   "title": "46 new extensions",
+   "body": "Animexe, BB Live, BasPlayFTP, CTGFTP, CinePlexFTP and 41 more extensions",
+   "at": "2026-12-08T08:10:48Z",
+   "link": "market"
+  },
+  {
+   "id": "pl-faca66be0f",
+   "kind": "playlist",
+   "title": "2 new stream playlists",
+   "body": "Belize, Burundi",
+   "at": "2026-12-08T08:10:48Z",
+   "link": "streams"
+  },
+  {
+   "id": "release-v2.5.1",
+   "kind": "release",
+   "title": "Yumeiro v2.5.1 is out",
+   "body": "Yumeiro v2.5.1 Bug fixes - L10n: escape $ in r41 string fallbacks (a31904c4) — Asfakul Siam Tests - R41: use titles.english in rich details device log (5cbc6669) — Asfakul Siam Other changes - R41 test: Clarity re-measures a weak control against a fresh neutral (low-RAM capture l",
+   "at": "2026-12-08T02:18:59Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v2.5.0",
+   "kind": "release",
+   "title": "Yumeiro v2.5.0 is out",
+   "body": "Yumeiro v2.5.0 New features - R36 B5: Music history removal (5a4ee5e1) — Asfakul Siam - R36 B3: Reading history behind a top-right icon, remove per title (1be664c2) — Asfakul Siam - R36 B1/B2: long-press mark watched/read, episode order newest/oldest first (3ed34967) — Asfakul Si",
+   "at": "2026-12-06T08:18:03Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v2.4.1",
+   "kind": "release",
+   "title": "Yumeiro v2.4.1 is out",
+   "body": "Yumeiro v2.4.1 Tests - Z: round 4 mockup captures in the dark theme (music heart, extension page banner, YouTube, Tracking, Language, Navigation bar) (86f840e1) — Asfakul Siam Other changes - GroupZR35ShotsDeviceTest: wait for app hints to clear before each capture (f9d4d6e0) — A",
+   "at": "2026-12-05T16:08:33Z",
+   "link": "update"
+  },
+  {
+   "id": "ext-4f17d92f28",
+   "kind": "extension",
+   "title": "38 new extensions",
+   "body": "9kMovies, AniDream, AniGato, AnimeTVPlus, AnimeX and 33 more extensions",
+   "at": "2026-12-05T04:19:27Z",
+   "link": "market"
+  },
+  {
+   "id": "release-v2.4.0",
+   "kind": "release",
+   "title": "Yumeiro v2.4.0 is out",
+   "body": "Yumeiro v2.4.0 New features - 62: downloads in the Library — a Downloaded shelf per title and an offline title page with the title's saved details and images; the private vault never shows there (2a8b461d) — Asfakul Siam - R31-I: Telegram page rebuilt (tabs, QR sign-in, stars, co",
+   "at": "2026-12-04T15:33:54Z",
+   "link": "update"
+  },
+  {
+   "id": "ext-7c4f667f25",
+   "kind": "extension",
+   "title": "67 new extensions",
+   "body": "Aigua, AniHosts, AsianHome, CASAnimeProvider, Chartdrama and 62 more extensions",
+   "at": "2026-12-02T18:13:26Z",
+   "link": "market"
+  },
+  {
+   "id": "ext-734bf2e0d9",
+   "kind": "extension",
+   "title": "73 new extensions",
+   "body": "AnimPow, AnimeSiteleri, Animely, Animetsu, AsyaFanatiklerim and 68 more extensions",
+   "at": "2026-11-29T03:44:27Z",
+   "link": "market"
+  },
+  {
+   "id": "ext-47b55681c6",
+   "kind": "extension",
+   "title": "33 new extensions",
+   "body": "AniDream, AniGato, AnimeTVPlus, BasPlayFTP, CTGFTP and 28 more extensions",
+   "at": "2026-11-26T04:59:16Z",
+   "link": "market"
+  },
+  {
+   "id": "release-v2.3.0",
+   "kind": "release",
+   "title": "Yumeiro v2.3.0 is out",
+   "body": "Yumeiro v2.3.0 Follows 2.2.0. Update straight from 2.2.0, 2.1.0 or 2.0.0; profiles, history, downloads and settings carry over. Every item says how it was checked: (CI) = unit / build tests in GitHub Actions, (emulator) = run on an Android emulator with the real app (API 36, and",
+   "at": "2026-11-25T06:53:01Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v2.2.0",
+   "kind": "release",
+   "title": "Yumeiro v2.2.0 is out",
+   "body": "Yumeiro v2.2.0 Follows 2.1.0. Update straight from 2.1.0, 2.0.0 or 1.9.0; profiles, history, downloads and settings carry over. Every item says how it was checked: (CI) = unit / build tests in GitHub Actions, (emulator) = run on an Android emulator with the real app, (not yet on",
+   "at": "2026-11-23T14:38:18Z",
+   "link": "update"
+  },
+  {
+   "id": "ext-ca8f39317d",
+   "kind": "extension",
+   "title": "37 new extensions",
+   "body": "AnimeFlix, AnimesFHD, AnimoTvSlash, AnirexTo, Arc018 and 32 more extensions",
+   "at": "2026-11-23T03:42:39Z",
+   "link": "market"
+  },
+  {
+   "id": "pl-f0cc188dbd",
+   "kind": "playlist",
+   "title": "3 new stream playlists",
+   "body": "Beijing IPTV · IPTV Unicom Multicast, bj unicom iptv, netv",
+   "at": "2026-11-23T03:42:39Z",
+   "link": "streams"
+  },
+  {
+   "id": "release-v2.1.0",
+   "kind": "release",
+   "title": "Yumeiro v2.1.0 is out",
+   "body": "Yumeiro v2.1.0 Follows 2.0.0. Update straight from 2.0.0, 1.9.0 or 1.8.x; profiles, history, downloads and settings carry over. Every item below was checked with an automatic test (unit tests in CI and/or emulator runs on a low-RAM phone, a recent phone and Android TV). Things th",
+   "at": "2026-11-22T23:24:26Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v2.0.0",
+   "kind": "release",
+   "title": "Yumeiro v2.0.0 is out",
+   "body": "Yumeiro v2.0.0 Replaces 1.9.0. Update from 1.9.0 or 1.8.x directly; nothing is lost (profiles, history, downloads and settings carry over). Everything listed under v1.9.0 below is in this release. Fixed - Opening any video crashed 1.9.0 on release builds (\"VerifyError: Verifier r",
+   "at": "2026-11-20T09:57:42Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v1.9.0",
+   "kind": "release",
+   "title": "Yumeiro v1.9.0 is out",
+   "body": "Yumeiro v1.9.0 Released 2026-11-20 (planned as v1.8.2; it adds features, so it ships as 1.9.0). The final test ran every feature once on a fresh install (the warm-start second pass was dropped on the owner's decision of 2026-11-20) on a low-RAM phone, Android TV 14, Android TV 7",
+   "at": "2026-11-20T08:10:51Z",
+   "link": "update"
+  },
+  {
+   "id": "ext-2152b7d9ac",
+   "kind": "extension",
+   "title": "84 new extensions",
+   "body": "Aether, AniDream, AniGato, AnimeTVPlus, AnimeUnion and 79 more extensions",
+   "at": "2026-11-20T03:58:24Z",
+   "link": "market"
+  },
+  {
+   "id": "ext-f8933b0ade",
+   "kind": "extension",
+   "title": "154 new extensions",
+   "body": "AniPlayProvider, Anichin-Asia, Anime-JL, AnimeSaturnProvider, AnimeSiteleri and 149 more extensions",
+   "at": "2026-11-17T05:03:57Z",
+   "link": "market"
+  },
+  {
+   "id": "release-v1.8.1",
+   "kind": "release",
+   "title": "Yumeiro v1.8.1 is out",
+   "body": "Yumeiro 1.8.1: every title plays A correction release. Every item was re-tested instead of trusting earlier notes, and four things that 1.8.0 described as working were not. They are named below. Corrections to earlier notes - Yumeiro Drama did not open any title in 1.8.0 (\"Unknow",
+   "at": "2026-11-14T12:32:27Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v1.8.0",
+   "kind": "release",
+   "title": "Yumeiro v1.8.0 is out",
+   "body": "Yumeiro v1.8.0 Other changes - V1.8.0: player first (31) (366a5f6) — Asfakul Siam --- Install: release-Yumeiro-v1.8.0.apk works on every device (phone, tablet, Android TV, Fire TV). Smaller downloads: -arm64-v8a.apk for most phones and TVs from 2017 on, -armeabi-v7a.apk for older",
+   "at": "2026-11-14T08:02:27Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v1.7.0",
+   "kind": "release",
+   "title": "Yumeiro v1.7.0 is out",
+   "body": "Yumeiro v1.7.0: bring back the legacy 1.5.0 was the release people loved; 1.6.0 felt slow, reloaded everything, lost data on restore and mixed the phone and TV experience. 1.7.0 goes back to what made Yumeiro good (fast, reliable, yours) and fixes those problems at the root. 1.6.",
+   "at": "2026-11-14T03:29:06Z",
+   "link": "update"
+  },
+  {
+   "id": "ext-a5e5b5255a",
+   "kind": "extension",
+   "title": "31 new extensions",
+   "body": "AngulismoTvProvider, ArabSeed, CimaLeek, CineBDIX, DiziRoll and 26 more extensions",
+   "at": "2026-11-14T03:11:43Z",
+   "link": "market"
+  },
+  {
+   "id": "release-v1.6.0",
+   "kind": "release",
+   "title": "Yumeiro v1.6.0 is out",
+   "body": "Yumeiro v1.6.0 New features - Yumeiro redesign R1 to R11b: TV mode, Add anything, Yumix, pinch zoom, subtitle style, security fixes (27) (ff7cb19) — Asfakul Siam --- Install: release-Yumeiro-v1.6.0.apk works on every device (phone, tablet, Android TV, Fire TV). Smaller downloads:",
+   "at": "2026-11-13T14:00:11Z",
+   "link": "update"
+  },
+  {
+   "id": "ext-bda9be150f",
+   "kind": "extension",
+   "title": "287 new extensions",
+   "body": "AnimPow, Animely, AniyomiCompatExtension_AniyomiProvider, Arabico_Anime4upPack, Arabico_AnimeBlkomProvider and 282 more extensions",
+   "at": "2026-11-11T02:45:48Z",
+   "link": "market"
+  },
+  {
+   "id": "release-v1.5.0",
+   "kind": "release",
+   "title": "Yumeiro v1.5.0 is out",
+   "body": "Yumeiro v1.5.0 New features - Mihon: extension lib 1.6 and the new store index (Keiyoushi) (23) (af8349e) — Asfakul Siam --- Install: download release-Yumeiro-v1.5.0.apk below. Android 9 (API 28) or newer is required. SHA-256: 2dd2cfec707a7ef557576cf6b3d7b546c3d2d6814baa6bcb58e79",
+   "at": "2026-11-10T05:34:25Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v1.4.0",
+   "kind": "release",
+   "title": "Yumeiro v1.4.0 is out",
+   "body": "Yumeiro v1.4.0 New features - Sources: markets for every format, working alerts, yumeiro.click links (22) (3b7d1c7) — Asfakul Siam Maintenance - Server: update wrangler to fix undici and sharp alerts; monthly grouped npm updates (21) (d49ffd3) — Asfakul Siam --- Install: download",
+   "at": "2026-11-10T03:59:04Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v1.3.0",
+   "kind": "release",
+   "title": "Yumeiro v1.3.0 is out",
+   "body": "Yumeiro v1.3.0 New features - Simkl, Last.fm scrobbling, LRCLIB lyrics, Trakt without secret, airing alerts server (19) (7587b90) — Asfakul Siam --- Install: download release-Yumeiro-v1.3.0.apk below. Android 9 (API 28) or newer is required. SHA-256: 816688ba96b34f360dfc642b9853d",
+   "at": "2026-11-09T18:20:43Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v1.2.0",
+   "kind": "release",
+   "title": "Yumeiro v1.2.0 is out",
+   "body": "Yumeiro v1.2.0 New features - SubDL/SubSource subtitles, external download managers, ad shiel… (17) (f7182be) — Asfakul Siam --- Install: download release-Yumeiro-v1.2.0.apk below. Android 9 (API 28) or newer is required. SHA-256: ffd88bc0ebdbf04a71545d0116281ec59680cdfb7ec714047",
+   "at": "2026-11-09T10:11:14Z",
+   "link": "update"
+  },
+  {
+   "id": "release-v1.1.1",
+   "kind": "release",
+   "title": "Yumeiro v1.1.1 is out",
+   "body": "Yumeiro v1.1.1 Bug fixes - Broken extension links, extension updater + safety check, site sign-in, audio and subtitles (16) (ef54fff) — Asfakul Siam --- Install: download release-Yumeiro-v1.1.1.apk below. Android 9 (API 28) or newer is required. SHA-256: 003ee2cd8b8363ef8d35f042b",
+   "at": "2026-11-09T06:18:52Z",
+   "link": "update"
+  },
+  {
+   "id": "ext-2963d54b48",
+   "kind": "extension",
+   "title": "1111 new extensions",
+   "body": "1Jour1Film, 3isk, 4KFilmIzlesene, 4KHDHub, 5TV and 1106 more extensions",
+   "at": "2026-11-08T02:26:52Z",
+   "link": "market"
+  },
+  {
+   "id": "pl-c3ee13844a",
+   "kind": "playlist",
+   "title": "280 new stream playlists",
+   "body": "Afghanistan, Albania, Algeria, Angola, Argentina and 275 more playlists",
+   "at": "2026-11-08T02:26:52Z",
+   "link": "streams"
+  },
+  {
+   "id": "release-v1.0.0",
+   "kind": "release",
+   "title": "Yumeiro v1.0.0 is out",
+   "body": "Yumeiro v1.0.0 Bug fixes - Ci: make gradlew executable (6) (5480de5) — Asfakul Siam Build & CI - Security: drop committed pycache, pass device-check input via env, embed updater token only for private repo (4404ac1) — siamform - Run data workflows every 3 days (32607b9) — siamfor",
+   "at": "2026-11-07T20:08:46Z",
+   "link": "update"
+  },
+  {
+   "id": "news-welcome-inbox",
+   "kind": "news",
+   "title": "Meet your notification inbox",
+   "body": "New episodes, extensions, stream playlists and Yumeiro news now land here. Choose what you hear about in Settings > Notifications.",
+   "at": "2026-11-07T12:00:00Z"
+  }
+ ]
+}

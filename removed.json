@@ -1,0 +1,2894 @@
+{
+ "generated": "2026-12-08T06:45:24Z",
+ "removed": [
+  {
+   "name": ".Extension Rating تقييم الاضافات",
+   "internalName": "Rate",
+   "repoUrl": "https://raw.githubusercontent.com/Abodabodd/re-3arabi/main/repo.json",
+   "repoName": "3rabi عربي",
+   "url": "https://raw.githubusercontent.com/Abodabodd/re-3arabi/builds/Rate.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Anime] AnimeflvProvider",
+   "internalName": "AnimeflvProvider",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/redblacker8/storm-ext/e28f49ac130e11588aec9d7f8cc7aa0bfcf9e4c7/AnimeflvProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Anime] AnimeSaturn",
+   "internalName": "AnimeSaturn",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/543c33667352605244e0d419cc09bd9e5b88660c/AnimeSaturn.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Indian] BdixICCFtp",
+   "internalName": "BdixICCFtp",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/6b0289627011f5a397255bae7b13db8d689e01a5/BdixICCFtp.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Indian] DoFlixProvider",
+   "internalName": "DoFlixProvider",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/bc9b9aa050f0f9b1b7b0034d354994003e516214/DoFlixProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Indian] EmwBD",
+   "internalName": "EmwBD",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/6b0289627011f5a397255bae7b13db8d689e01a5/EmwBD.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Indian] HDOProvider",
+   "internalName": "HDOProvider",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/f629c7ce2f09e1643ac4149a793c20c0901c6f91/HDOProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Live] BdixMyMovieBazarTV",
+   "internalName": "BdixMyMovieBazarTV",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/6b0289627011f5a397255bae7b13db8d689e01a5/BdixMyMovieBazarTV.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Live] BdixRoarZoneTV",
+   "internalName": "BdixRoarZoneTV",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/6b0289627011f5a397255bae7b13db8d689e01a5/BdixRoarZoneTV.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Movies] AltaDefinizione",
+   "internalName": "AltaDefinizione",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/543c33667352605244e0d419cc09bd9e5b88660c/AltaDefinizione.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Movies] CB01",
+   "internalName": "CB01",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/543c33667352605244e0d419cc09bd9e5b88660c/CB01.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Movies] CorsaroNero",
+   "internalName": "CorsaroNero",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/doGior/doGiorsHadEnough/31c79e490597bffe98c2fd2fd250be1ca67d62a8/CorsaroNero.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Movies] Extractors",
+   "internalName": "Extractors",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/Shakzz890/ShakzzCutie/7c6272bc25262d78b7046f8754ee77db72fb0ae1/Extractors.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "[Movies] FullyMaza",
+   "internalName": "FullyMaza",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/6b0289627011f5a397255bae7b13db8d689e01a5/FullyMaza.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Movies] GDIndex",
+   "internalName": "GDIndex",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/Shakzz890/ShakzzCutie/7c6272bc25262d78b7046f8754ee77db72fb0ae1/GDIndex.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "[Other] IfsaLog",
+   "internalName": "IfsaLog",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/maarrem/cs-Kekik/51034df969e134e1347f4a3abe1e57063474a95f/IfsaLog.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Sports] FootReplays",
+   "internalName": "FootReplays",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/6b0289627011f5a397255bae7b13db8d689e01a5/FootReplays.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "[Sports] FullReplays",
+   "internalName": "FullReplays",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/6b0289627011f5a397255bae7b13db8d689e01a5/FullReplays.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "AltaDefinizione",
+   "internalName": "AltaDefinizione",
+   "repoUrl": "https://raw.githubusercontent.com/doGior/doGiorsHadEnough/builds/repo.json",
+   "repoName": "doGior's Had Enough",
+   "url": "https://raw.githubusercontent.com/doGior/doGiorsHadEnough/builds/AltaDefinizione.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "AltaDefinizione",
+   "internalName": "AltaDefinizione",
+   "repoUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/builds/repo.json",
+   "repoName": "DieGon Repository",
+   "url": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/builds/AltaDefinizione.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Anichin",
+   "internalName": "Anichin",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Anichin.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Animasu",
+   "internalName": "Animasu",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Animasu.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "AnimeflvProvider",
+   "internalName": "AnimeflvProvider",
+   "repoUrl": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/repo.json",
+   "repoName": "Storm-ext Fork by redblacker8",
+   "url": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/AnimeflvProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "AnimeflvProvider",
+   "internalName": "AnimeflvProvider",
+   "repoUrl": "https://raw.githubusercontent.com/tigre9725/latino/main/repo.json",
+   "repoName": "LATINO",
+   "url": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/AnimeflvProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "AnimeIndo",
+   "internalName": "AnimeIndo",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/AnimeIndo.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "AnimeSaturn",
+   "internalName": "AnimeSaturn",
+   "repoUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/builds/repo.json",
+   "repoName": "DieGon Repository",
+   "url": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/builds/AnimeSaturn.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "AniyomiCompatExtension_AniyomiProvider",
+   "internalName": "AniyomiCompatExtension_AniyomiProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/AniyomiCompatExtension_AniyomiProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Arabico_Anime4upPack",
+   "internalName": "Arabico_Anime4upPack",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Arabico_Anime4upPack.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Arabico_AnimeBlkomProvider",
+   "internalName": "Arabico_AnimeBlkomProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Arabico_AnimeBlkomProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Arabico_AnimeiatProvider",
+   "internalName": "Arabico_AnimeiatProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Arabico_AnimeiatProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Arabico_ArabSeedProvider",
+   "internalName": "Arabico_ArabSeedProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Arabico_ArabSeedProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Arabico_FajerShowProvider",
+   "internalName": "Arabico_FajerShowProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Arabico_FajerShowProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Arabico_FaselHDProvider",
+   "internalName": "Arabico_FaselHDProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Arabico_FaselHDProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Arabico_MyCimaProvider",
+   "internalName": "Arabico_MyCimaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Arabico_MyCimaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Arabico_SagaProvider",
+   "internalName": "Arabico_SagaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Arabico_SagaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Arabico_ShoffreeProvider",
+   "internalName": "Arabico_ShoffreeProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Arabico_ShoffreeProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "BdixCloudTV",
+   "internalName": "BdixCloudTV",
+   "repoUrl": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/master/repo.json",
+   "repoName": "Redowan's BDIX repository",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/builds/BdixCloudTV.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "BdixDflix",
+   "internalName": "BdixDflix",
+   "repoUrl": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/master/repo.json",
+   "repoName": "Redowan's BDIX repository",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/builds/BdixDflix.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "BdixDhakaFlix",
+   "internalName": "BdixDhakaFlix",
+   "repoUrl": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/master/repo.json",
+   "repoName": "Redowan's BDIX repository",
+   "url": "https://raw.githubusercontent.com/redowan99/Redowan-CloudStream/builds/BdixDhakaFlix.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "CA3D",
+   "internalName": "CA3D",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/CA3D.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_ArabicToons",
+   "internalName": "cartoonyrepo_ArabicToons",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_ArabicToons.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_Carateen",
+   "internalName": "cartoonyrepo_Carateen",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_Carateen.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_Cartoony",
+   "internalName": "cartoonyrepo_Cartoony",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_Cartoony.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_ConanAraby",
+   "internalName": "cartoonyrepo_ConanAraby",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_ConanAraby.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_DriveM3UProvider",
+   "internalName": "cartoonyrepo_DriveM3UProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_DriveM3UProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_Egibest",
+   "internalName": "cartoonyrepo_Egibest",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_Egibest.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_ExampleProvider",
+   "internalName": "cartoonyrepo_ExampleProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_ExampleProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_FaselHDX",
+   "internalName": "cartoonyrepo_FaselHDX",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_FaselHDX.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_PGMED",
+   "internalName": "cartoonyrepo_PGMED",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_PGMED.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_Shahid4u",
+   "internalName": "cartoonyrepo_Shahid4u",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_Shahid4u.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cartoonyrepo_StarDima",
+   "internalName": "cartoonyrepo_StarDima",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cartoonyrepo_StarDima.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CB01",
+   "internalName": "CB01",
+   "repoUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/builds/repo.json",
+   "repoName": "DieGon Repository",
+   "url": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/builds/CB01.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Cima4uForumProvider",
+   "internalName": "Cima4uForumProvider",
+   "repoUrl": "https://raw.githubusercontent.com/ramailo1/arprov/main/repo.json",
+   "repoName": "Arabic CloudStream Repo",
+   "url": "https://raw.githubusercontent.com/ramailo1/arprov/builds/Cima4uForumProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Cimatn",
+   "internalName": "Cimatn",
+   "repoUrl": "https://raw.githubusercontent.com/Abodabodd/re-3arabi/main/repo.json",
+   "repoName": "3rabi عربي",
+   "url": "https://raw.githubusercontent.com/Abodabodd/re-3arabi/builds/Cimatn.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "cinephile_BingedReview",
+   "internalName": "cinephile_BingedReview",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cinephile_BingedReview.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cinephile_Cinevood",
+   "internalName": "cinephile_Cinevood",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cinephile_Cinevood.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cinephile_SkymoviesHD",
+   "internalName": "cinephile_SkymoviesHD",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cinephile_SkymoviesHD.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cinephile_Tamilblasters",
+   "internalName": "cinephile_Tamilblasters",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cinephile_Tamilblasters.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_AnimeONProvider",
+   "internalName": "cloudstream-extensions-uk_AnimeONProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_AnimeONProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_AnimeUAProvider",
+   "internalName": "cloudstream-extensions-uk_AnimeUAProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_AnimeUAProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_AnitubeinuaProvider",
+   "internalName": "cloudstream-extensions-uk_AnitubeinuaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_AnitubeinuaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_BambooUAProvider",
+   "internalName": "cloudstream-extensions-uk_BambooUAProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_BambooUAProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_BanderakinoProvider",
+   "internalName": "cloudstream-extensions-uk_BanderakinoProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_BanderakinoProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_CikavaIdeyaProvider",
+   "internalName": "cloudstream-extensions-uk_CikavaIdeyaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_CikavaIdeyaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_CoaninetProvider",
+   "internalName": "cloudstream-extensions-uk_CoaninetProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_CoaninetProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_DoramyWorldProvider",
+   "internalName": "cloudstream-extensions-uk_DoramyWorldProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_DoramyWorldProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_EneyidaProvider",
+   "internalName": "cloudstream-extensions-uk_EneyidaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_EneyidaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_HentaiUkrProvider",
+   "internalName": "cloudstream-extensions-uk_HentaiUkrProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_HentaiUkrProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_KinoTronProvider",
+   "internalName": "cloudstream-extensions-uk_KinoTronProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_KinoTronProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_KinoVezhaProvider",
+   "internalName": "cloudstream-extensions-uk_KinoVezhaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_KinoVezhaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_KlonTVProvider",
+   "internalName": "cloudstream-extensions-uk_KlonTVProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_KlonTVProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_SerialnoProvider",
+   "internalName": "cloudstream-extensions-uk_SerialnoProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_SerialnoProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_SimpsonsUATvProvider",
+   "internalName": "cloudstream-extensions-uk_SimpsonsUATvProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_SimpsonsUATvProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_SyncPlugin",
+   "internalName": "cloudstream-extensions-uk_SyncPlugin",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_SyncPlugin.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_UAFlixProvider",
+   "internalName": "cloudstream-extensions-uk_UAFlixProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_UAFlixProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_UakinoProvider",
+   "internalName": "cloudstream-extensions-uk_UakinoProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_UakinoProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_UASerialsProProvider",
+   "internalName": "cloudstream-extensions-uk_UASerialsProProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_UASerialsProProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_UFDubProvider",
+   "internalName": "cloudstream-extensions-uk_UFDubProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_UFDubProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cloudstream-extensions-uk_UnimayProvider",
+   "internalName": "cloudstream-extensions-uk_UnimayProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cloudstream-extensions-uk_UnimayProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Dutamovie",
+   "internalName": "CloudX_Dutamovie",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Dutamovie.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Filmkita",
+   "internalName": "CloudX_Filmkita",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Filmkita.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Filmlokal",
+   "internalName": "CloudX_Filmlokal",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Filmlokal.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Indomax",
+   "internalName": "CloudX_Indomax",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Indomax.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Kawanfilm",
+   "internalName": "CloudX_Kawanfilm",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Kawanfilm.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_KlikXXi",
+   "internalName": "CloudX_KlikXXi",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_KlikXXi.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_LayarWarna",
+   "internalName": "CloudX_LayarWarna",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_LayarWarna.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Ngefilm",
+   "internalName": "CloudX_Ngefilm",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Ngefilm.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Nomat",
+   "internalName": "CloudX_Nomat",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Nomat.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Pencurimovie",
+   "internalName": "CloudX_Pencurimovie",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Pencurimovie.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Pusatfilm",
+   "internalName": "CloudX_Pusatfilm",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Pusatfilm.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Pusatmovie",
+   "internalName": "CloudX_Pusatmovie",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Pusatmovie.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Sarangfilm",
+   "internalName": "CloudX_Sarangfilm",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Sarangfilm.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_Savefilm",
+   "internalName": "CloudX_Savefilm",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_Savefilm.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CloudX_WGFilm21",
+   "internalName": "CloudX_WGFilm21",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CloudX_WGFilm21.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CorsaroNero",
+   "internalName": "CorsaroNero",
+   "repoUrl": "https://raw.githubusercontent.com/doGior/doGiorsHadEnough/builds/repo.json",
+   "repoName": "doGior's Had Enough",
+   "url": "https://raw.githubusercontent.com/doGior/doGiorsHadEnough/builds/CorsaroNero.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "cs-darkdemon-extensions_Bolly2TollyProvider",
+   "internalName": "cs-darkdemon-extensions_Bolly2TollyProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_Bolly2TollyProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-darkdemon-extensions_CinevezProvider",
+   "internalName": "cs-darkdemon-extensions_CinevezProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_CinevezProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-darkdemon-extensions_CricHDProvider",
+   "internalName": "cs-darkdemon-extensions_CricHDProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_CricHDProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-darkdemon-extensions_GDJioTVProvider",
+   "internalName": "cs-darkdemon-extensions_GDJioTVProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_GDJioTVProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "cs-darkdemon-extensions_IBommaProvider",
+   "internalName": "cs-darkdemon-extensions_IBommaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_IBommaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-darkdemon-extensions_MHDTVProvider",
+   "internalName": "cs-darkdemon-extensions_MHDTVProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_MHDTVProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-darkdemon-extensions_MovieModProvider",
+   "internalName": "cs-darkdemon-extensions_MovieModProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_MovieModProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-darkdemon-extensions_NollyVerseProvider",
+   "internalName": "cs-darkdemon-extensions_NollyVerseProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_NollyVerseProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-darkdemon-extensions_NPJioTVProvider",
+   "internalName": "cs-darkdemon-extensions_NPJioTVProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_NPJioTVProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "cs-darkdemon-extensions_PrmoviesProvider",
+   "internalName": "cs-darkdemon-extensions_PrmoviesProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_PrmoviesProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-darkdemon-extensions_SnehIPTVProvider",
+   "internalName": "cs-darkdemon-extensions_SnehIPTVProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_SnehIPTVProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "cs-darkdemon-extensions_SoraJioTVProvider",
+   "internalName": "cs-darkdemon-extensions_SoraJioTVProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-darkdemon-extensions_SoraJioTVProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma___New",
+   "internalName": "cs-Karma___New",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma___New.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_AnimeAV",
+   "internalName": "cs-Karma_AnimeAV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_AnimeAV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_AnimeWorld",
+   "internalName": "cs-Karma_AnimeWorld",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_AnimeWorld.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_AnimeYTX",
+   "internalName": "cs-Karma_AnimeYTX",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_AnimeYTX.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_BasketballReplays",
+   "internalName": "cs-Karma_BasketballReplays",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_BasketballReplays.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_CinemaCity",
+   "internalName": "cs-Karma_CinemaCity",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_CinemaCity.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "cs-Karma_DocumentaryArea",
+   "internalName": "cs-Karma_DocumentaryArea",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_DocumentaryArea.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_DoramasLatinoX",
+   "internalName": "cs-Karma_DoramasLatinoX",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_DoramasLatinoX.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Dramaizle",
+   "internalName": "cs-Karma_Dramaizle",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Dramaizle.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Esheaq",
+   "internalName": "cs-Karma_Esheaq",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Esheaq.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_F1FullRaces",
+   "internalName": "cs-Karma_F1FullRaces",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_F1FullRaces.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Filmatek",
+   "internalName": "cs-Karma_Filmatek",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Filmatek.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "cs-Karma_Flixlatam",
+   "internalName": "cs-Karma_Flixlatam",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Flixlatam.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Footballia",
+   "internalName": "cs-Karma_Footballia",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Footballia.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Full4kizle",
+   "internalName": "cs-Karma_Full4kizle",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Full4kizle.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_FullRaces",
+   "internalName": "cs-Karma_FullRaces",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_FullRaces.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Gnulahd",
+   "internalName": "cs-Karma_Gnulahd",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Gnulahd.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Henaojara",
+   "internalName": "cs-Karma_Henaojara",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Henaojara.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Iwatchtheoffice",
+   "internalName": "cs-Karma_Iwatchtheoffice",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Iwatchtheoffice.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_JPFilms",
+   "internalName": "cs-Karma_JPFilms",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_JPFilms.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_KissKH",
+   "internalName": "cs-Karma_KissKH",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_KissKH.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Krmzy",
+   "internalName": "cs-Karma_Krmzy",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Krmzy.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Latanime",
+   "internalName": "cs-Karma_Latanime",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Latanime.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Movix",
+   "internalName": "cs-Karma_Movix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Movix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Nekokun",
+   "internalName": "cs-Karma_Nekokun",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Nekokun.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "cs-Karma_OK",
+   "internalName": "cs-Karma_OK",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_OK.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Sokuja",
+   "internalName": "cs-Karma_Sokuja",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Sokuja.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Streamed",
+   "internalName": "cs-Karma_Streamed",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Streamed.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Subsplease",
+   "internalName": "cs-Karma_Subsplease",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Subsplease.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Supercartoons",
+   "internalName": "cs-Karma_Supercartoons",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Supercartoons.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_TokyBook",
+   "internalName": "cs-Karma_TokyBook",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_TokyBook.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "cs-Karma_TVGarden",
+   "internalName": "cs-Karma_TVGarden",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_TVGarden.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_WatchWrestling",
+   "internalName": "cs-Karma_WatchWrestling",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_WatchWrestling.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Wcoflix",
+   "internalName": "cs-Karma_Wcoflix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Wcoflix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_Yablom",
+   "internalName": "cs-Karma_Yablom",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_Yablom.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "cs-Karma_YoTurkish",
+   "internalName": "cs-Karma_YoTurkish",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/cs-Karma_YoTurkish.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CSX_Bollyflix",
+   "internalName": "CSX_Bollyflix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CSX_Bollyflix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CSX_CineStream",
+   "internalName": "CSX_CineStream",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CSX_CineStream.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CSX_GDIndex",
+   "internalName": "CSX_GDIndex",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CSX_GDIndex.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CSX_MoviesDrive",
+   "internalName": "CSX_MoviesDrive",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CSX_MoviesDrive.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CSX_Moviesmod",
+   "internalName": "CSX_Moviesmod",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CSX_Moviesmod.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CSX_OnlineMoviesHinditProvider",
+   "internalName": "CSX_OnlineMoviesHinditProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CSX_OnlineMoviesHinditProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CSX_VegaMovies",
+   "internalName": "CSX_VegaMovies",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CSX_VegaMovies.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CuxPlug_AnimeSama",
+   "internalName": "CuxPlug_AnimeSama",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CuxPlug_AnimeSama.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CuxPlug_Anizone",
+   "internalName": "CuxPlug_Anizone",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CuxPlug_Anizone.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "CuxPlug_FrenchStream",
+   "internalName": "CuxPlug_FrenchStream",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/CuxPlug_FrenchStream.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "DailymotionProvider",
+   "internalName": "DailymotionProvider",
+   "repoUrl": "https://raw.githubusercontent.com/Luna712/Luna712-CloudStream-Extensions/master/repo.json",
+   "repoName": "Luna712's CloudStream extension repository",
+   "url": "https://raw.githubusercontent.com/siamform/yumeiro/extensions/files/luna712-luna712-cloudstream-extensions/DailymotionProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Dflix",
+   "internalName": "Dflix",
+   "repoUrl": "https://raw.githubusercontent.com/niloy-sarker/niloy-cloudstream/master/repo.json",
+   "repoName": "Niloy's BDIX Repo",
+   "url": "https://raw.githubusercontent.com/Niloy-Sarker/niloy-cloudstream/builds/Dflix.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Donghub",
+   "internalName": "Donghub",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Donghub.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GateAnimeProvider",
+   "internalName": "GateAnimeProvider",
+   "repoUrl": "https://raw.githubusercontent.com/ramailo1/arprov/main/repo.json",
+   "repoName": "Arabic CloudStream Repo",
+   "url": "https://raw.githubusercontent.com/ramailo1/arprov/builds/GateAnimeProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "GermanProviders_Aniworld",
+   "internalName": "GermanProviders_Aniworld",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Aniworld.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_ARD",
+   "internalName": "GermanProviders_ARD",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_ARD.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Arte",
+   "internalName": "GermanProviders_Arte",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Arte.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_C3TV",
+   "internalName": "GermanProviders_C3TV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_C3TV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Discovery",
+   "internalName": "GermanProviders_Discovery",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Discovery.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_EinschaltenIn",
+   "internalName": "GermanProviders_EinschaltenIn",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_EinschaltenIn.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_FilmPalast",
+   "internalName": "GermanProviders_FilmPalast",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_FilmPalast.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_HDFilme",
+   "internalName": "GermanProviders_HDFilme",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_HDFilme.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_HuhuTo",
+   "internalName": "GermanProviders_HuhuTo",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_HuhuTo.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_IptvOrg",
+   "internalName": "GermanProviders_IptvOrg",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_IptvOrg.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Kinoger",
+   "internalName": "GermanProviders_Kinoger",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Kinoger.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_KinoKing",
+   "internalName": "GermanProviders_KinoKing",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_KinoKing.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Megakino",
+   "internalName": "GermanProviders_Megakino",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Megakino.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Moflix",
+   "internalName": "GermanProviders_Moflix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Moflix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Netzkino",
+   "internalName": "GermanProviders_Netzkino",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Netzkino.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_PlutoTV",
+   "internalName": "GermanProviders_PlutoTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_PlutoTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Serienstream",
+   "internalName": "GermanProviders_Serienstream",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Serienstream.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Southpark",
+   "internalName": "GermanProviders_Southpark",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Southpark.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_SpiegelTV",
+   "internalName": "GermanProviders_SpiegelTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_SpiegelTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Welt",
+   "internalName": "GermanProviders_Welt",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Welt.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "GermanProviders_Xcine",
+   "internalName": "GermanProviders_Xcine",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/GermanProviders_Xcine.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Hanime",
+   "internalName": "Hanime",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Hanime.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "HDOProvider",
+   "internalName": "HDOProvider",
+   "repoUrl": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/CNC.json",
+   "repoName": "CNC Repo(All Language)",
+   "url": "https://raw.githubusercontent.com/NivinCNC/CNCVerse-Cloud-Stream-Extension/builds/HDOProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Henaojara",
+   "internalName": "Henaojara",
+   "repoUrl": "https://raw.githubusercontent.com/tigre9725/latino/main/repo.json",
+   "repoName": "LATINO",
+   "url": "https://raw.githubusercontent.com/Kraptor123/Cs-Karma/builds/Henaojara.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Hentaicop",
+   "internalName": "Hentaicop",
+   "repoUrl": "https://raw.githubusercontent.com/zivalez/zvlzplay/builds/repo.json",
+   "repoName": "zvlzPlay",
+   "url": "https://cloudstream.zvlz.my.id/builds/Hentaicop.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "HentaiUkrProvider",
+   "internalName": "HentaiUkrProvider",
+   "repoUrl": "https://raw.githubusercontent.com/CakesTwix/cloudstream-extensions-uk/master/repo.json",
+   "repoName": "CakesTwix Providers Repository Codeberg",
+   "url": "https://raw.githubusercontent.com/CakesTwix/cloudstream-extensions-uk/builds/HentaiUkrProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Idlix",
+   "internalName": "Idlix",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Idlix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Animasu",
+   "internalName": "IndoStream_Animasu",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Animasu.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_AnimeIndo",
+   "internalName": "IndoStream_AnimeIndo",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_AnimeIndo.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_AnimeSail",
+   "internalName": "IndoStream_AnimeSail",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_AnimeSail.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Anoboy",
+   "internalName": "IndoStream_Anoboy",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Anoboy.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Dramaid",
+   "internalName": "IndoStream_Dramaid",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Dramaid.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_DramaSerial",
+   "internalName": "IndoStream_DramaSerial",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_DramaSerial.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Dubbindo",
+   "internalName": "IndoStream_Dubbindo",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Dubbindo.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Funmovieslix",
+   "internalName": "IndoStream_Funmovieslix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Funmovieslix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Gomov",
+   "internalName": "IndoStream_Gomov",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Gomov.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Gomunime",
+   "internalName": "IndoStream_Gomunime",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Gomunime.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "IndoStream_Idlix",
+   "internalName": "IndoStream_Idlix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Idlix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_IndoTV",
+   "internalName": "IndoStream_IndoTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_IndoTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Kuramanime",
+   "internalName": "IndoStream_Kuramanime",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Kuramanime.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Kuronime",
+   "internalName": "IndoStream_Kuronime",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Kuronime.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_LayarKaca",
+   "internalName": "IndoStream_LayarKaca",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_LayarKaca.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Minioppai",
+   "internalName": "IndoStream_Minioppai",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Minioppai.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Nekopoi",
+   "internalName": "IndoStream_Nekopoi",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Nekopoi.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Neonime",
+   "internalName": "IndoStream_Neonime",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Neonime.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Nimegami",
+   "internalName": "IndoStream_Nimegami",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Nimegami.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Nodrakorid",
+   "internalName": "IndoStream_Nodrakorid",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Nodrakorid.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_NontonAnimeID",
+   "internalName": "IndoStream_NontonAnimeID",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_NontonAnimeID.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "IndoStream_Oploverz",
+   "internalName": "IndoStream_Oploverz",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Oploverz.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Otakudesu",
+   "internalName": "IndoStream_Otakudesu",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Otakudesu.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Raveeflix",
+   "internalName": "IndoStream_Raveeflix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Raveeflix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Rebahin",
+   "internalName": "IndoStream_Rebahin",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Rebahin.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "IndoStream_Samehadaku",
+   "internalName": "IndoStream_Samehadaku",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/IndoStream_Samehadaku.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_AltadefinizioneProvider",
+   "internalName": "ItalianProvider_AltadefinizioneProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_AltadefinizioneProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_AnimeSaturnProvider",
+   "internalName": "ItalianProvider_AnimeSaturnProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_AnimeSaturnProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_AnimeWorldProvider",
+   "internalName": "ItalianProvider_AnimeWorldProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_AnimeWorldProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_AniPlayProvider",
+   "internalName": "ItalianProvider_AniPlayProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_AniPlayProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_CalcioStreamingProvider",
+   "internalName": "ItalianProvider_CalcioStreamingProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_CalcioStreamingProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_CasaCinemaProvider",
+   "internalName": "ItalianProvider_CasaCinemaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_CasaCinemaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_CineBlogProvider",
+   "internalName": "ItalianProvider_CineBlogProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_CineBlogProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_EurostreamingProvider",
+   "internalName": "ItalianProvider_EurostreamingProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_EurostreamingProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_FilmpertuttiProvider",
+   "internalName": "ItalianProvider_FilmpertuttiProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_FilmpertuttiProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_FreeTVProvider",
+   "internalName": "ItalianProvider_FreeTVProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_FreeTVProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_GuardaSerieProvider",
+   "internalName": "ItalianProvider_GuardaSerieProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_GuardaSerieProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_IlGenioDelloStreamingProvider",
+   "internalName": "ItalianProvider_IlGenioDelloStreamingProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_IlGenioDelloStreamingProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_IptvorgProvider",
+   "internalName": "ItalianProvider_IptvorgProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_IptvorgProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_SoraItalianStream",
+   "internalName": "ItalianProvider_SoraItalianStream",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_SoraItalianStream.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_StreamingcommunityProvider",
+   "internalName": "ItalianProvider_StreamingcommunityProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_StreamingcommunityProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_TantiFilmProvider",
+   "internalName": "ItalianProvider_TantiFilmProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_TantiFilmProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ItalianProvider_TvItalianaProvider",
+   "internalName": "ItalianProvider_TvItalianaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ItalianProvider_TvItalianaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream___Temel",
+   "internalName": "Kekik-cloudstream___Temel",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream___Temel.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_AnimeciX",
+   "internalName": "Kekik-cloudstream_AnimeciX",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_AnimeciX.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_BelgeselX",
+   "internalName": "Kekik-cloudstream_BelgeselX",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_BelgeselX.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_CanliTV",
+   "internalName": "Kekik-cloudstream_CanliTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_CanliTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_CizgiMax",
+   "internalName": "Kekik-cloudstream_CizgiMax",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_CizgiMax.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_DiziBox",
+   "internalName": "Kekik-cloudstream_DiziBox",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_DiziBox.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_DiziKorea",
+   "internalName": "Kekik-cloudstream_DiziKorea",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_DiziKorea.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_Dizilla",
+   "internalName": "Kekik-cloudstream_Dizilla",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_Dizilla.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_DiziMom",
+   "internalName": "Kekik-cloudstream_DiziMom",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_DiziMom.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_DiziPal",
+   "internalName": "Kekik-cloudstream_DiziPal",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_DiziPal.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_DiziYou",
+   "internalName": "Kekik-cloudstream_DiziYou",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_DiziYou.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_FilmMakinesi",
+   "internalName": "Kekik-cloudstream_FilmMakinesi",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_FilmMakinesi.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_FilmModu",
+   "internalName": "Kekik-cloudstream_FilmModu",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_FilmModu.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_FullHDFilm",
+   "internalName": "Kekik-cloudstream_FullHDFilm",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_FullHDFilm.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_FullHDFilmizlesene",
+   "internalName": "Kekik-cloudstream_FullHDFilmizlesene",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_FullHDFilmizlesene.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_FullPorner",
+   "internalName": "Kekik-cloudstream_FullPorner",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_FullPorner.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_GolgeTV",
+   "internalName": "Kekik-cloudstream_GolgeTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_GolgeTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_HDFilmCehennemi",
+   "internalName": "Kekik-cloudstream_HDFilmCehennemi",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_HDFilmCehennemi.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_HQPorner",
+   "internalName": "Kekik-cloudstream_HQPorner",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_HQPorner.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_InatBox",
+   "internalName": "Kekik-cloudstream_InatBox",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_InatBox.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_IzleAI",
+   "internalName": "Kekik-cloudstream_IzleAI",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_IzleAI.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_JetFilmizle",
+   "internalName": "Kekik-cloudstream_JetFilmizle",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_JetFilmizle.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_KoreanTurk",
+   "internalName": "Kekik-cloudstream_KoreanTurk",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_KoreanTurk.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_KultFilmler",
+   "internalName": "Kekik-cloudstream_KultFilmler",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_KultFilmler.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_NetflixMirror",
+   "internalName": "Kekik-cloudstream_NetflixMirror",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_NetflixMirror.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_OxAx",
+   "internalName": "Kekik-cloudstream_OxAx",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_OxAx.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_PornHub",
+   "internalName": "Kekik-cloudstream_PornHub",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_PornHub.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_RareFilmm",
+   "internalName": "Kekik-cloudstream_RareFilmm",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_RareFilmm.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_RecTV",
+   "internalName": "Kekik-cloudstream_RecTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_RecTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_SetFilmIzle",
+   "internalName": "Kekik-cloudstream_SetFilmIzle",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_SetFilmIzle.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_SezonlukDizi",
+   "internalName": "Kekik-cloudstream_SezonlukDizi",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_SezonlukDizi.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_SinemaCX",
+   "internalName": "Kekik-cloudstream_SinemaCX",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_SinemaCX.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_SineWix",
+   "internalName": "Kekik-cloudstream_SineWix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_SineWix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_SpankBang",
+   "internalName": "Kekik-cloudstream_SpankBang",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_SpankBang.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_SuperFilmGeldi",
+   "internalName": "Kekik-cloudstream_SuperFilmGeldi",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_SuperFilmGeldi.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_TurkAnime",
+   "internalName": "Kekik-cloudstream_TurkAnime",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_TurkAnime.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_UgurFilm",
+   "internalName": "Kekik-cloudstream_UgurFilm",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_UgurFilm.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_UncutMaza",
+   "internalName": "Kekik-cloudstream_UncutMaza",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_UncutMaza.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_Watch2Movies",
+   "internalName": "Kekik-cloudstream_Watch2Movies",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_Watch2Movies.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_WebteIzle",
+   "internalName": "Kekik-cloudstream_WebteIzle",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_WebteIzle.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_xHamster",
+   "internalName": "Kekik-cloudstream_xHamster",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_xHamster.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kekik-cloudstream_YouTube",
+   "internalName": "Kekik-cloudstream_YouTube",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Kekik-cloudstream_YouTube.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "King",
+   "internalName": "King",
+   "repoUrl": "https://raw.githubusercontent.com/zivalez/zvlzplay/builds/repo.json",
+   "repoName": "zvlzPlay",
+   "url": "https://cloudstream.zvlz.my.id/builds/King.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "KingV2",
+   "internalName": "KingV2",
+   "repoUrl": "https://raw.githubusercontent.com/zivalez/zvlzplay/builds/repo.json",
+   "repoName": "zvlzPlay",
+   "url": "https://cloudstream.zvlz.my.id/builds/KingV2.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Kuramanime",
+   "internalName": "Kuramanime",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Kuramanime.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Kuronime",
+   "internalName": "Kuronime",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Kuronime.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "LK21",
+   "internalName": "LK21",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/LK21.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "LoveFilm",
+   "internalName": "LoveFilm",
+   "repoUrl": "https://raw.githubusercontent.com/blackhope01/cloudstream-plugins/main/repo.json",
+   "repoName": "blackhope01",
+   "url": "https://raw.githubusercontent.com/blackhope01/cloudstream-plugins/builds/LoveFilm.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Luna712-CloudStream-Extensions_DailymotionProvider",
+   "internalName": "Luna712-CloudStream-Extensions_DailymotionProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Luna712-CloudStream-Extensions_DailymotionProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Luna712-CloudStream-Extensions_InternetArchiveProvider",
+   "internalName": "Luna712-CloudStream-Extensions_InternetArchiveProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Luna712-CloudStream-Extensions_InternetArchiveProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "MegaRepo_MegaProvider",
+   "internalName": "MegaRepo_MegaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/MegaRepo_MegaProvider.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "MovieBox",
+   "internalName": "MovieBox",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/MovieBox.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Nekopoi",
+   "internalName": "Nekopoi",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Nekopoi.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "NetMirror-Extension_Netmirror",
+   "internalName": "NetMirror-Extension_Netmirror",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/NetMirror-Extension_Netmirror.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Nimegami",
+   "internalName": "Nimegami",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Nimegami.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Oploverz",
+   "internalName": "Oploverz",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Oploverz.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "OscarTv",
+   "internalName": "OscarTv",
+   "repoUrl": "https://raw.githubusercontent.com/Abodabodd/re-3arabi/main/repo.json",
+   "repoName": "3rabi عربي",
+   "url": "https://raw.githubusercontent.com/Abodabodd/re-3arabi/builds/OscarTv.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Otakudesu",
+   "internalName": "Otakudesu",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Otakudesu.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Pahe",
+   "internalName": "Pahe",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Pahe.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Pelisplus4KProvider",
+   "internalName": "Pelisplus4KProvider",
+   "repoUrl": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/repo.json",
+   "repoName": "Storm-ext Fork by redblacker8",
+   "url": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/Pelisplus4KProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Pelisplus4KProvider",
+   "internalName": "Pelisplus4KProvider",
+   "repoUrl": "https://raw.githubusercontent.com/tigre9725/latino/main/repo.json",
+   "repoName": "LATINO",
+   "url": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/Pelisplus4KProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "Pitipitii_NeonSpor",
+   "internalName": "Pitipitii_NeonSpor",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Pitipitii_NeonSpor.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Rebahin",
+   "internalName": "Rebahin",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Rebahin.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_9kMovies",
+   "internalName": "Redowan-CloudStream_9kMovies",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_9kMovies.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_BdixBdipTV",
+   "internalName": "Redowan-CloudStream_BdixBdipTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_BdixBdipTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_BdixCircleftp",
+   "internalName": "Redowan-CloudStream_BdixCircleftp",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_BdixCircleftp.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_BdixCloudTV",
+   "internalName": "Redowan-CloudStream_BdixCloudTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_BdixCloudTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_BdixDflix",
+   "internalName": "Redowan-CloudStream_BdixDflix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_BdixDflix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_BdixDhakaFlix",
+   "internalName": "Redowan-CloudStream_BdixDhakaFlix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_BdixDhakaFlix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_BdixICCFtp",
+   "internalName": "Redowan-CloudStream_BdixICCFtp",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_BdixICCFtp.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_BdixMyMovieBazarTV",
+   "internalName": "Redowan-CloudStream_BdixMyMovieBazarTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_BdixMyMovieBazarTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_BdixRoarZoneTV",
+   "internalName": "Redowan-CloudStream_BdixRoarZoneTV",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_BdixRoarZoneTV.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_EmwBD",
+   "internalName": "Redowan-CloudStream_EmwBD",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_EmwBD.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_FootReplays",
+   "internalName": "Redowan-CloudStream_FootReplays",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_FootReplays.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_FullReplays",
+   "internalName": "Redowan-CloudStream_FullReplays",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_FullReplays.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_FullyMaza",
+   "internalName": "Redowan-CloudStream_FullyMaza",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_FullyMaza.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_MoviPK",
+   "internalName": "Redowan-CloudStream_MoviPK",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_MoviPK.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_Mp4Moviez",
+   "internalName": "Redowan-CloudStream_Mp4Moviez",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_Mp4Moviez.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_TheMoviesFlix",
+   "internalName": "Redowan-CloudStream_TheMoviesFlix",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_TheMoviesFlix.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Redowan-CloudStream_WatchMoviesPk",
+   "internalName": "Redowan-CloudStream_WatchMoviesPk",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/Redowan-CloudStream_WatchMoviesPk.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ReflexRepo_DiviCast",
+   "internalName": "ReflexRepo_DiviCast",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ReflexRepo_DiviCast.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ReflexRepo_LibraryOfLadev",
+   "internalName": "ReflexRepo_LibraryOfLadev",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ReflexRepo_LibraryOfLadev.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "ReflexRepo_ProviderTemplate",
+   "internalName": "ReflexRepo_ProviderTemplate",
+   "repoUrl": "https://raw.githubusercontent.com/manusclawai/cloudstream-megarepo/main/repo.json",
+   "repoName": "CloudStream MegaRepo — 352 Extensions",
+   "url": "https://raw.githubusercontent.com/ManusClawAI/CloudStream-MegaRepo/builds/ReflexRepo_ProviderTemplate.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "ReyDonghuaProvider",
+   "internalName": "ReyDonghuaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/repo.json",
+   "repoName": "Storm-ext Fork by redblacker8",
+   "url": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/ReyDonghuaProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "ReyDonghuaProvider",
+   "internalName": "ReyDonghuaProvider",
+   "repoUrl": "https://raw.githubusercontent.com/tigre9725/latino/main/repo.json",
+   "repoName": "LATINO",
+   "url": "https://raw.githubusercontent.com/redblacker8/storm-ext/builds/ReyDonghuaProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "SemiRebahin",
+   "internalName": "SemiRebahin",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/SemiRebahin.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Sokuja",
+   "internalName": "Sokuja",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/Sokuja.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "Tafdi",
+   "internalName": "Tafdi",
+   "repoUrl": "https://raw.githubusercontent.com/safarxe/cloudstream/main/repo.json",
+   "repoName": "Safarxe CloudStream",
+   "url": "https://raw.githubusercontent.com/safarxe/CloudStream/builds/Tafdi.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "TmdbProvider",
+   "internalName": "TmdbProvider",
+   "repoUrl": "https://raw.githubusercontent.com/blackhope01/cloudstream-plugins/main/repo.json",
+   "repoName": "blackhope01",
+   "url": "https://raw.githubusercontent.com/blackhope01/cloudstream-plugins/builds/TmdbProvider.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "WiojeltSpor",
+   "internalName": "WiojeltSpor",
+   "repoUrl": "https://raw.githubusercontent.com/wiojelt/turkspor/main/repo.json",
+   "repoName": "TurkSpor",
+   "url": "https://raw.githubusercontent.com/Wiojelt/WiojeltSpor/builds/WiojeltSpor.cs3",
+   "kind": "dead",
+   "reason": "marked down by its author (status 0)"
+  },
+  {
+   "name": "YunshanID",
+   "internalName": "YunshanID",
+   "repoUrl": "https://raw.githubusercontent.com/extremeboygg/nonton-indo/main/repo.json",
+   "repoName": "Nonton Indo",
+   "url": "https://github.com/ExtremeBoyGG/nonton-indo/raw/main/build/YunshanID.cs3",
+   "kind": "dead",
+   "reason": "download failed: HTTP Error 404: Not Found"
+  },
+  {
+   "name": "[Other] AniyomiProvider",
+   "internalName": "AniyomiProvider",
+   "repoUrl": "https://raw.githubusercontent.com/admknight/cloudstreamextensions/master/repo.json",
+   "repoName": "Adam Knight Mega Repo",
+   "url": "https://raw.githubusercontent.com/CranberrySoup/AniyomiCompatExtension/0a539fd454179399dd34b38ef5d4d3db49ce4971/AniyomiProvider.cs3",
+   "kind": "unsafe",
+   "reason": "loads more code at run time (BaseDexClassLoader)"
+  },
+  {
+   "name": "AniyomiProvider",
+   "internalName": "AniyomiProvider",
+   "repoUrl": "https://raw.githubusercontent.com/CranberrySoup/AniyomiCompatExtension/master/repo.json",
+   "repoName": "Aniyomi Compat",
+   "url": "https://raw.githubusercontent.com/CranberrySoup/AniyomiCompatExtension/builds/AniyomiProvider.cs3",
+   "kind": "unsafe",
+   "reason": "loads more code at run time (BaseDexClassLoader)"
+  },
+  {
+   "name": "StreamCenter",
+   "internalName": "StreamCenter",
+   "repoUrl": "https://raw.githubusercontent.com/doGior/doGiorsHadEnough/builds/repo.json",
+   "repoName": "doGior's Had Enough",
+   "url": "https://raw.githubusercontent.com/doGior/doGiorsHadEnough/builds/StreamCenter.cs3",
+   "kind": "unsafe",
+   "reason": "carries extra code: libass/arm64-v8a/libstreamcenter_ass.so, libass/armeabi-v7a/libstreamcenter_ass.so, libass/x86/libstreamcenter_ass.so"
+  }
+ ]
+}

@@ -125,7 +125,7 @@ class GroupR44ShowVideosDeviceTest {
             .fetchSemanticsNodes().map { it.config[SemanticsProperties.TestTag] }
         tags.forEach { t ->
             val n = rule.onAllNodesWithTag(t, true)
-            if (n.fetchSemanticsNodes().isNotEmpty() && n[0].fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription) == "Collapsed") { n[0].performClick(); rule.waitForIdle() }
+            if (n.fetchSemanticsNodes().isNotEmpty() && n[0].fetchSemanticsNode().config.getOrElse(SemanticsProperties.StateDescription) { null } == "Collapsed") { n[0].performClick(); rule.waitForIdle() }
         }
     }
 }

@@ -80,7 +80,7 @@ class GroupR44MangaDeviceTest {
         if (!done) FirstRun.shot("r44_mng_fail_" + what.filter { it.isLetterOrDigit() }.take(30))
         assertTrue("$what (after ${ms}ms) · asked=$asked", done)
     }
-    private fun click(tag: String) {
+    private fun tapTag(tag: String) {
         wait("tag $tag") { has(tag) }
         rule.onAllNodesWithTag(tag, true).onFirst().also { runCatching { it.performScrollTo() } }.performClick(); settle()
     }
@@ -161,7 +161,7 @@ class GroupR44MangaDeviceTest {
         wait("chapters listed", 30_000) { hasLabel("Chapter 3 (Beta)") }
         FirstRun.shot("r44_mng_a_before")
         assertTrue("the chapter list offers a scanlation group choice when a source lists two groups", has("manga_scanlators"))
-        click("manga_scanlators")
+        tapTag("manga_scanlators")
         wait("group sheet") { has("manga_scanlator_sheet") }
         assertTrue(hasLabel("Alpha Scans") && hasLabel("Beta Team"))
         clickText("Beta Team")
@@ -179,7 +179,7 @@ class GroupR44MangaDeviceTest {
         rule.setContent { MTPlayerTheme { Box(Modifier.fillMaxSize()) { MangaReaderScreen(pid, mangaUrl, "YuMng Title", "$mangaUrl/a1", "Chapter 1 (Alpha)", onBack = {}) } } }
         wait("reader pages", 30_000) { has("reader_strip") }
         if (!has("reader_next")) { rule.onAllNodesWithTag("manga_reader", true).onFirst().performTouchInput { click(center) }; settle() }
-        click("reader_next")
+        tapTag("reader_next")
         wait("Next opens chapter 2 of the same group, not Beta's", 20_000) { hasLabel("Chapter 2 (Alpha)") }
         assertTrue("never Beta's copy", !hasLabel("Chapter 2 (Beta)") && !hasLabel("Chapter 1 (Beta)"))
         log("R44MNG_RESULT_A2 PASS")
@@ -191,15 +191,15 @@ class GroupR44MangaDeviceTest {
         settle(800)
         FirstRun.shot("r44_mng_b_home")
         assertTrue("the manga home offers the source's own filters", has("manga_source_filters"))
-        click("manga_source_filters")
+        tapTag("manga_source_filters")
         wait("filter sheet") { has("source_filter_sheet") }
         assertTrue("the header and filters are drawn", hasLabel("YuMng header") && hasLabel("Status") && hasLabel("Action") && hasLabel("Only free"))
-        click("sfx_1"); click("sfx_1_opt_2")
+        tapTag("sfx_1"); tapTag("sfx_1_opt_2")
         wait("select shows Completed") { hasLabel("Completed") }
-        click("sfx_2")
+        tapTag("sfx_2")
         wait("tri-state shows Include") { hasLabel("Include") }
         FirstRun.shot("r44_mng_b_sheet")
-        click("source_filter_apply")
+        tapTag("source_filter_apply")
         wait("the source is searched with its filters and no words") { asked.contains("search:'':status=2:action=1") }
         wait("filtered titles shown") { hasLabel("YuMng Filtered title") }
         wait("the pill counts the filters in use") { hasLabel("Source filters · 2") }
@@ -211,18 +211,18 @@ class GroupR44MangaDeviceTest {
         rule.setContent { MTPlayerTheme { Box(Modifier.fillMaxSize()) { MangaHomeScreen(onBack = {}, onOpenTitle = {}, onOpenSources = {}) } } }
         wait("home with the fake source", 30_000) { hasLabel("YuMng Popular title") }
         assertTrue("the manga home offers the source's own settings", has("manga_source_settings"))
-        click("manga_source_settings")
+        tapTag("manga_source_settings")
         wait("settings sheet") { has("source_settings_sheet") && hasLabel("YuMng switch") }
         val prefs = ctx.getSharedPreferences("source_$pid", 0)
-        click("sst_yu_switch_switch")
+        tapTag("sst_yu_switch_switch")
         wait("switch saved in the source's own file") { prefs.getBoolean("yu_switch", false) }
         assertTrue("list summary shows the default", hasLabel("One"))
-        click("sst_yu_list"); click("sst_opt_1")
+        tapTag("sst_yu_list"); tapTag("sst_opt_1")
         wait("list saved through the source's listener") { prefs.getString("yu_list", null) == "2" && asked.contains("listener:2") }
         wait("summary follows") { hasLabel("Two") }
-        click("sst_yu_text")
+        tapTag("sst_yu_text")
         rule.onAllNodesWithTag("sst_text", true).onFirst().performTextReplacement("yumng-value"); settle()
-        click("sst_ok")
+        tapTag("sst_ok")
         wait("text saved") { prefs.getString("yu_text", null) == "yumng-value" }
         FirstRun.shot("r44_mng_c_settings")
         log("R44MNG_RESULT_C PASS")
@@ -239,7 +239,7 @@ class GroupR44MangaDeviceTest {
         assertEquals("the strip doesn't move on its own before auto scroll", still, stripOffset(), 1f)
         if (!has("reader_autoscroll")) { rule.onAllNodesWithTag("manga_reader", true).onFirst().performTouchInput { click(center) }; settle() }
         assertTrue("the reader bar has an auto scroll button", has("reader_autoscroll"))
-        click("reader_autoscroll")
+        tapTag("reader_autoscroll")
         val start = stripOffset()
         settle(3_000)
         val moved = stripOffset() - start
@@ -259,9 +259,9 @@ class GroupR44MangaDeviceTest {
         wait("reader pages", 30_000) { has("reader_strip") }
         wait("the pages are dimmed") { has("reader_dim") }
         if (!has("reader_settings")) { rule.onAllNodesWithTag("manga_reader", true).onFirst().performTouchInput { click(center) }; settle() }
-        click("reader_settings")
+        tapTag("reader_settings")
         wait("dim shown") { hasLabel("40%") }
-        click("reader_opt_invert")
+        tapTag("reader_opt_invert")
         wait("invert saved") { ctx.getSharedPreferences("manga_reader", 0).getBoolean("invert", false) }
         FirstRun.shot("r44_mng_e_colour")
         log("R44MNG_RESULT_E PASS")

@@ -129,6 +129,7 @@ fun TrackButton(malKey: String, title: String, manga: Boolean, novel: Boolean = 
     if (malOpen) MalTrackSheet(malKey, title, manga, novel, onDismiss = { malOpen = false })
 }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun TrackersSheet(key: String, title: String, manga: Boolean, novel: Boolean, year: Int?, onDismiss: () -> Unit, onOpenMal: () -> Unit) {
     YuSheet(onDismissRequest = onDismiss, modifier = Modifier.testTag("track_sheet")) {

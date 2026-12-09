@@ -62,13 +62,13 @@ class ExtensionScannerLanguagesTest {
 
     @Test fun aClassThatFailedToStartIsNeverShownByItsMinifiedName() {
         Tr.reset()
-        val generic = OnlineRuntime.friendly(RuntimeException())
-        assertEquals(generic, OnlineRuntime.friendly(NoClassDefFoundError("s72")))
-        assertEquals(generic, OnlineRuntime.friendly(NoClassDefFoundError("Ls72;")))
-        assertEquals(generic, OnlineRuntime.friendly(NoClassDefFoundError("Could not initialize class s72")))
-        assertEquals(generic, OnlineRuntime.friendly(ExceptionInInitializerError(NoSuchElementException("Key Jalankan is missing in the map."))))
+        val generic = OnlineErrors.friendly(RuntimeException())
+        assertEquals(generic, OnlineErrors.friendly(NoClassDefFoundError("s72")))
+        assertEquals(generic, OnlineErrors.friendly(NoClassDefFoundError("Ls72;")))
+        assertEquals(generic, OnlineErrors.friendly(NoClassDefFoundError("Could not initialize class s72")))
+        assertEquals(generic, OnlineErrors.friendly(ExceptionInInitializerError(NoSuchElementException("Key Jalankan is missing in the map."))))
         // an extension's missing CloudStream class keeps its name: the user can act on it
-        val ext = OnlineRuntime.friendly(NoClassDefFoundError("Lcom/lagradost/cloudstream3/NewThing;"))
+        val ext = OnlineErrors.friendly(NoClassDefFoundError("Lcom/lagradost/cloudstream3/NewThing;"))
         assertTrue(ext, "NewThing" in ext)
     }
 }

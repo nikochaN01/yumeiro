@@ -228,9 +228,11 @@ internal fun SourceFilterSheet(
                 // r37 item 26: one entry per name; a name installed from several repositories opens to all of them,
                 // each with its own provider name and where it came from.
                 fun androidx.compose.foundation.lazy.LazyListScope.rows(list: List<String>, section: String) {
-                    if (origin == null) { items(list, key = { it }) { n -> row(n) }; return }
+                    // 9 Dec 2026 crash (Key "MultiMovies" was already used): a pinned extension is also listed under its
+                    // provider (r44 N8), so every key carries its section; a bare name repeats in one list.
+                    if (origin == null) { items(list, key = { "${section}|$it" }) { n -> row(n) }; return }
                     sameNameGroups(list, names).forEach { e ->
-                        if (e.members.size == 1) item(e.members[0]) { row(e.members[0]) }
+                        if (e.members.size == 1) item("${section}|${e.members[0]}") { row(e.members[0]) }
                         else {
                             val open = e.base in openGroups || query.isNotBlank()
                             item("g_${section}_${e.base}") {
@@ -238,7 +240,7 @@ internal fun SourceFilterSheet(
                                     openGroups = if (e.base in openGroups) openGroups - e.base else openGroups + e.base
                                 }
                             }
-                            if (open) items(e.members, key = { it }) { n ->
+                            if (open) items(e.members, key = { "${section}|m|$it" }) { n ->
                                 Column(Modifier.padding(start = 20.dp).testTag("${t.tag}_member_$n")) {
                                     val st = status(n)
                                     val sub = when (st) {

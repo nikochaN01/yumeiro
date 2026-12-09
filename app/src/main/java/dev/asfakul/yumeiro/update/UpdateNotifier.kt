@@ -73,9 +73,19 @@ internal object UpdateNotifier {
      */
     fun notifyProgress(context: Context, tagName: String, downloaded: Long, total: Long, waiting: Boolean) {
         if (!canNotify(context)) return
+        val n = progressNotification(context, tagName, downloaded, total, waiting)
+        try {
+            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, n)
+        } catch (_: SecurityException) { }
+    }
+
+    /** Updater task: the foreground notification of [UpdateDownloadWorker] (own id: WorkManager removes it at the end). */
+    const val FOREGROUND_ID = 7302
+
+    fun progressNotification(context: Context, tagName: String, downloaded: Long, total: Long, waiting: Boolean): android.app.Notification {
         ensureChannel(context)
         val pct = if (total > 0) (downloaded * 100 / total).toInt().coerceIn(0, 100) else 0
-        val n = NotificationCompat.Builder(context, CHANNEL_ID)
+        return NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.stat_sys_download)
             .setContentTitle("Yumeiro $tagName")
             .setContentText(tr(R.string.downloading_update, "Downloading update…"))
@@ -87,9 +97,6 @@ internal object UpdateNotifier {
             .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setContentIntent(openAppIntent(context))
             .build()
-        try {
-            NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, n)
-        } catch (_: SecurityException) { }
     }
 
     fun notifyReady(context: Context, versionName: String) {

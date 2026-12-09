@@ -59,4 +59,23 @@ internal object UpdateConfig {
         get() = if (isBetaBuild) BuildConfig.VERSION_NAME.removeSuffix("-debug").removeSuffix("-preview") else BuildConfig.VERSION_NAME.substringBefore('-')
 
     val currentVersionCode: Long get() = BuildConfig.VERSION_CODE.toLong()
+
+    /** Updater task: Stable or Beta manifest, as the "Beta updates" switch says. */
+    val manifestChannel: String get() = if (isBeta) "beta" else "stable"
+
+    /**
+     * Updater task: hosts a mirror download may come from (HTTPS only). Only Yumeiro's own download domain; the file is
+     * checked against the SHA-256 and the signing certificate afterwards anyway.
+     */
+    private val MIRROR_HOSTS = setOf("dl.yumeiro.click")
+
+    fun isTrustedMirror(url: String?): Boolean {
+        val u = runCatching { java.net.URI(url ?: return false) }.getOrNull() ?: return false
+        return u.scheme == "https" && u.host in MIRROR_HOSTS && (u.port == -1 || u.port == 443)
+    }
+
+    /** Updater task: automatic checks at most this often (the owner's brief: about 6 hours). */
+    const val AUTO_CHECK_INTERVAL_MS = 6L * 60 * 60 * 1000
+    /** Updater task: a manual check this soon after a good one reuses its answer. */
+    const val MANUAL_REUSE_MS = 60_000L
 }

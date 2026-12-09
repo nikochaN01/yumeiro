@@ -68,7 +68,42 @@ internal class UpdatePreferences(context: Context) {
         set(value) = prefs.edit { putBoolean(KEY_DOWNLOAD_SILENT, value) }
 
     fun clearDownload() = prefs.edit {
-        remove(KEY_DOWNLOAD_ID); remove(KEY_DOWNLOAD_RELEASE); remove(KEY_DOWNLOAD_SILENT)
+        remove(KEY_DOWNLOAD_ID); remove(KEY_DOWNLOAD_RELEASE); remove(KEY_DOWNLOAD_SILENT); remove(KEY_DOWNLOAD_ENGINE)
+    }
+
+    /**
+     * Updater task: which engine runs the saved download. "stream" = Yumeiro's own resumable downloader
+     * ([ApkDownloader] in [UpdateDownloadWorker]); empty = the system DownloadManager (older downloads keep restoring).
+     */
+    var downloadEngine: String
+        get() = prefs.getString(KEY_DOWNLOAD_ENGINE, "") ?: ""
+        set(value) = prefs.edit { putString(KEY_DOWNLOAD_ENGINE, value) }
+
+    /** Updater task: the update the last check found (offered again at start inside the 6-hour window). */
+    var lastAvailable: String?
+        get() = prefs.getString(KEY_LAST_AVAILABLE, null)
+        set(value) = prefs.edit { putString(KEY_LAST_AVAILABLE, value) }
+
+    /** Updater task: no automatic check before this time (backoff after failures, Retry-After). */
+    var nextAutoCheckAt: Long
+        get() = prefs.getLong(KEY_NEXT_AUTO, 0L)
+        set(value) = prefs.edit { putLong(KEY_NEXT_AUTO, value) }
+
+    /** Updater task: failed checks in a row (for the backoff). */
+    var checkFailures: Int
+        get() = prefs.getInt(KEY_CHECK_FAILURES, 0)
+        set(value) = prefs.edit { putInt(KEY_CHECK_FAILURES, value) }
+
+    /** Updater task: the last manifest per channel, sent back as If-None-Match. */
+    val manifestCache = object : UpdateManifestClient.Cache {
+        override fun get(channel: String): Pair<String, String>? {
+            val etag = prefs.getString("manifest_etag_$channel", null) ?: return null
+            val body = prefs.getString("manifest_body_$channel", null) ?: return null
+            return etag to body
+        }
+        override fun put(channel: String, etag: String, body: String) = prefs.edit {
+            putString("manifest_etag_$channel", etag); putString("manifest_body_$channel", body)
+        }
     }
 
     private companion object {
@@ -84,5 +119,9 @@ internal class UpdatePreferences(context: Context) {
         const val KEY_SNOOZE_UNTIL = "snooze_until"
         const val KEY_DOWNLOAD_ID = "download_id"
         const val KEY_DOWNLOAD_RELEASE = "download_release"
+        const val KEY_DOWNLOAD_ENGINE = "download_engine"
+        const val KEY_NEXT_AUTO = "next_auto_check"
+        const val KEY_LAST_AVAILABLE = "last_available"
+        const val KEY_CHECK_FAILURES = "check_failures"
     }
 }

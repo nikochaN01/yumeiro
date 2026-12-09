@@ -42,6 +42,10 @@ class UpdateManager private constructor(context: Context) {
     private val prefs = UpdatePreferences(app)
     // Round 12: the phone app running on a TV fetches Yumeiro TV (same package: it installs over).
     private val client = GitHubReleaseClient(wantTv = { wantsTvEdition() })
+    // Updater task: Yumeiro's cached manifest first; GitHub directly only when it can't be used.
+    private val manifest = UpdateManifestClient(prefs.manifestCache)
+    /** Updater task: the last good answer (time, channel+edition, release) for the 60-second manual reuse. */
+    @Volatile private var lastAnswer: Triple<Long, String, ReleaseInfo>? = null
 
     /** The TV app, or the phone app on a device that is a TV. */
     internal fun wantsTvEdition(): Boolean =
@@ -99,8 +103,64 @@ class UpdateManager private constructor(context: Context) {
             // R28 item 36: the old separate Beta app is still here: say once that its data can come over.
             withContext(Dispatchers.IO) { runCatching { LegacyBetaMigration.postInboxOnce(app) } }
             if (restoreDownload()) return@launch
-            if (autoCheckAllowedForBuild && prefs.autoCheckEnabled) checkForUpdates(userInitiated = false)
+            if (!autoCheckAllowedForBuild || !prefs.autoCheckEnabled) return@launch
+            val now = System.currentTimeMillis()
+            if (!autoCheckDue(now, prefs.lastCheckedAt, prefs.nextAutoCheckAt)) {
+                // Updater task: inside the 6-hour window no network call; an update found earlier is offered again.
+                showRememberedUpdate()
+                return@launch
+            }
+            // Updater task: a short random wait, so installs that start together don't all check in the same second.
+            delay(kotlin.random.Random.nextLong(STARTUP_DELAY_MIN_MS, STARTUP_DELAY_MAX_MS))
+            checkForUpdates(userInitiated = false)
         }
+    }
+
+    /** Updater task: the update found by the last check, while it is still newer than this app. */
+    private fun showRememberedUpdate() {
+        val r = ReleaseCodec.decode(prefs.lastAvailable) ?: return
+        if (!isNewer(r) || !sameChannel(r)) { prefs.lastAvailable = null; return }
+        if (_state.value !is UpdateState.Idle) return
+        _state.value = UpdateState.Available(r)
+        if (!prefs.isSnoozed(r.versionName)) _dialogVisible.value = true
+    }
+
+    private fun sameChannel(r: ReleaseInfo): Boolean =
+        UpdateConfig.isBeta || !r.tagName.startsWith(UpdateConfig.BETA_TAG_PREFIX)
+
+    private fun answerKey(): String = UpdateConfig.manifestChannel + "/" + (if (wantsTvEdition()) "tv" else "phone")
+
+    /**
+     * Updater task: one release lookup. The manifest on Yumeiro's server first (no GitHub API call from the app);
+     * GitHub directly when the manifest can't be used (server down, old schema, missing edition), never when our
+     * server asked to slow down. The old Beta app's bridge build keeps the GitHub path (the manifest leaves its files out).
+     */
+    private suspend fun fetchRelease(): ReleaseInfo = withContext(Dispatchers.IO) {
+        if (!dev.asfakul.yumeiro.BuildConfig.LEGACY_BETA_BRIDGE) {
+            try {
+                return@withContext manifest.fetch(UpdateConfig.manifestChannel, wantsTvEdition(), GitHubReleaseClient.deviceAbis())
+            } catch (e: UpdateManifestClient.RateLimited) {
+                prefs.nextAutoCheckAt = System.currentTimeMillis() + e.retryAfterMs
+                throw GitHubReleaseClient.UpdateCheckException(tr(R.string.too_many_update_checks_right_now, "Too many update checks right now. Please try again in a few minutes."), e)
+            } catch (e: UpdateManifestClient.Unavailable) {
+                android.util.Log.i("YuUpdater", "manifest unavailable, asking GitHub: ${e.message}")
+            }
+        }
+        client.fetchLatestRelease()
+    }
+
+    private fun onCheckFailed() {
+        val f = (prefs.checkFailures + 1).coerceAtMost(10)
+        prefs.checkFailures = f
+        val next = System.currentTimeMillis() + backoffMs(f, kotlin.random.Random.nextDouble())
+        if (next > prefs.nextAutoCheckAt) prefs.nextAutoCheckAt = next
+    }
+
+    private fun onCheckOk(release: ReleaseInfo, newer: Boolean) {
+        prefs.checkFailures = 0
+        prefs.nextAutoCheckAt = 0
+        prefs.lastAvailable = if (newer) ReleaseCodec.encode(release) else null
+        lastAnswer = Triple(System.currentTimeMillis(), answerKey(), release)
     }
 
     fun setSeamlessUpdates(enabled: Boolean) {
@@ -147,6 +207,8 @@ class UpdateManager private constructor(context: Context) {
         UpdateConfig.betaUpdates = enabled
         _betaUpdates.value = enabled
         _rollback.value = null
+        lastAnswer = null
+        prefs.lastAvailable = null
         checkJob?.cancel()
         val pending = when (val s = _state.value) {
             is UpdateState.Available -> s.release
@@ -159,6 +221,7 @@ class UpdateManager private constructor(context: Context) {
             pollJob?.cancel()
             val id = prefs.downloadId
             if (id >= 0) runCatching { downloadManager.remove(id) }
+            if (prefs.downloadEngine == ENGINE_STREAM) { prefs.downloadEngine = ""; runCatching { UpdateDownloadWorker.cancel(app) }; deletePartFiles() }
             prefs.clearDownload()
             UpdateNotifier.cancel(app)
         }
@@ -178,8 +241,9 @@ class UpdateManager private constructor(context: Context) {
         checkJob = scope.launch {
             _state.value = UpdateState.Checking
             try {
-                val release = client.fetchLatestRelease()
+                val release = fetchRelease()
                 markChecked()
+                onCheckOk(release, isNewer(release))
                 if (isNewer(release)) {
                     _state.value = UpdateState.Available(release)
                     _dialogVisible.value = true
@@ -216,8 +280,11 @@ class UpdateManager private constructor(context: Context) {
         checkJob = scope.launch {
             _state.value = UpdateState.Checking
             try {
-                val release = client.fetchLatestRelease()
-                markChecked()
+                // Updater task: a second tap within a minute reuses the answer instead of asking the network again.
+                val reuse = lastAnswer?.takeIf { userInitiated && it.second == answerKey() &&
+                    System.currentTimeMillis() - it.first in 0 until UpdateConfig.MANUAL_REUSE_MS }?.third
+                val release = reuse ?: fetchRelease()
+                if (reuse == null) { markChecked(); onCheckOk(release, isNewer(release)) }
                 if (isNewer(release)) {
                     _state.value = UpdateState.Available(release)
                     runCatching {
@@ -234,6 +301,8 @@ class UpdateManager private constructor(context: Context) {
                     _state.value = UpdateState.UpToDate(System.currentTimeMillis())
                 }
             } catch (t: Throwable) {
+                if (t is kotlinx.coroutines.CancellationException) throw t
+                onCheckFailed()
                 // Silent on automatic checks: never bother the user with a popup for a failed check.
                 _state.value = if (userInitiated) {
                     UpdateState.Failed(dev.asfakul.yumeiro.online.OnlineErrors.friendly(t, tr(R.string.update_check_failed, "Update check failed.")))
@@ -290,8 +359,10 @@ class UpdateManager private constructor(context: Context) {
         }
         scope.launch {
             _state.value = UpdateState.Downloading(release, 0, release.asset.sizeBytes, 0, queued = true, stage = DownloadStage.PREPARING)
+            // Updater task: Yumeiro's own resumable download; the system DownloadManager stays for token downloads.
+            if (release.source != UpdateSource.AUTHENTICATED) { startStreamDownload(release, silent); return@launch }
             try {
-                // N3-1: folder listing/deleting and the DownloadManager calls are disk/IPC work: IO thread.
+                // N3-1: folder listing/deleting and the DownloadManager calls are disk/IO work: IO thread.
                 val dir = withContext(Dispatchers.IO) { updatesDir()?.also { d -> d.listFiles()?.forEach { it.delete() } } }
                     ?: throw IllegalStateException("Storage is not available.")
                 val target = File(dir, safeFileName(release))
@@ -327,8 +398,111 @@ class UpdateManager private constructor(context: Context) {
         }
     }
 
+    /**
+     * Updater task: the download runs in [UpdateDownloadWorker] (Yumeiro's resumable downloader). Other files in the
+     * updates folder go; this file's `.part` stays, so "Retry" after a failure goes on where it stopped.
+     */
+    private suspend fun startStreamDownload(release: ReleaseInfo, silent: Boolean) {
+        try {
+            val name = safeFileName(release)
+            withContext(Dispatchers.IO) {
+                val dir = updatesDir() ?: throw IllegalStateException("Storage is not available.")
+                dir.listFiles()?.forEach { if (it.name != "$name.part") it.delete() }
+            }
+            prefs.clearDownload()
+            prefs.downloadRelease = ReleaseCodec.encode(release)
+            prefs.downloadSilent = silent
+            prefs.downloadEngine = ENGINE_STREAM
+            UpdateNotifier.cancel(app)
+            _state.value = UpdateState.Downloading(release, 0, release.asset.sizeBytes, 0, queued = true, stage = DownloadStage.STARTING)
+            UpdateDownloadWorker.enqueue(app)
+        } catch (t: Throwable) {
+            prefs.clearDownload()
+            _state.value = UpdateState.Failed(dev.asfakul.yumeiro.online.OnlineErrors.friendly(t, tr(R.string.couldnt_start_the_download, "Couldn't start the download.")), release)
+        }
+    }
+
+    /**
+     * Updater task: the body of [UpdateDownloadWorker]. Streams the file with [ApkDownloader], shows progress at most
+     * every 200 ms, then hands the file to the same checks as before (SHA-256, signing certificate) in [onFileReady].
+     */
+    internal suspend fun runStreamDownload(
+        isStopped: () -> Boolean,
+        foreground: suspend (tag: String, done: Long, total: Long, waiting: Boolean) -> Boolean,
+    ) {
+        if (prefs.downloadEngine != ENGINE_STREAM) return
+        val release = ReleaseCodec.decode(prefs.downloadRelease) ?: run { prefs.clearDownload(); return }
+        silentFlow = prefs.downloadSilent
+        val dir = withContext(Dispatchers.IO) { updatesDir() }
+        if (dir == null) {
+            prefs.clearDownload()
+            _state.value = UpdateState.Failed(tr(R.string.couldnt_start_the_download, "Couldn't start the download."), release)
+            return
+        }
+        val target = File(dir, safeFileName(release))
+        val part = File(target.path + ".part")
+        val size = release.asset.sizeBytes
+        val fg = foreground(release.tagName, 0, size, true)
+        if (!fg) UpdateNotifier.notifyProgress(app, release.tagName, 0, size, true)
+        if (_state.value !is UpdateState.Downloading) {
+            val have = withContext(Dispatchers.IO) { part.length() }
+            _state.value = UpdateState.Downloading(release, have, size, 0, queued = true, stage = DownloadStage.STARTING)
+        }
+        val urls = (release.asset.mirrorUrls + release.asset.browserUrl + release.asset.apiUrl).filter { it.isNotBlank() }.distinct()
+        val downloader = ApkDownloader(hostAllowed = { TrustedSources.isGitHubDownloadHost(it) || UpdateConfig.isTrustedMirror(it) })
+        var lastPct = -1
+        val userCancelled = { prefs.downloadEngine != ENGINE_STREAM }
+        try {
+            val file = withContext(Dispatchers.IO) {
+                downloader.download(urls, target, size, isCancelled = { isStopped() || userCancelled() }) { p ->
+                    if (userCancelled()) return@download
+                    val total = if (p.total > 0) p.total else size
+                    _state.value = UpdateState.Downloading(release, p.downloaded, total, p.bytesPerSecond, queued = false,
+                        stage = if (p.downloaded == 0L) DownloadStage.STARTING else DownloadStage.DOWNLOADING)
+                    val pct = if (total > 0) (p.downloaded * 100 / total).toInt() else -1
+                    if (pct != lastPct) {
+                        lastPct = pct
+                        if (fg) scope.launch { foreground(release.tagName, p.downloaded, total, false) }
+                        else UpdateNotifier.notifyProgress(app, release.tagName, p.downloaded, total, false)
+                    }
+                }
+            }
+            if (userCancelled()) return
+            onFileReady(release, file, file.length())
+        } catch (c: java.util.concurrent.CancellationException) {
+            if (userCancelled()) {
+                withContext(Dispatchers.IO + kotlinx.coroutines.NonCancellable) { part.delete() }
+            } else {
+                // Stopped by Android (no network, the system ended the work): WorkManager runs it again later and the
+                // .part file is resumed then.
+                _state.value = UpdateState.Downloading(release, part.length(), size, 0, queued = true, stage = DownloadStage.WAITING_FOR_NETWORK)
+            }
+            throw c
+        } catch (t: Throwable) {
+            if (userCancelled()) return
+            UpdateNotifier.cancel(app)
+            prefs.clearDownload() // the .part file stays: "Retry" resumes it
+            val msg = dev.asfakul.yumeiro.online.OnlineErrors.friendly(t, tr(R.string.couldnt_start_the_download, "Couldn't start the download."))
+            if (silentFlow) {
+                _state.value = UpdateState.Available(release)
+            } else {
+                _state.value = UpdateState.Failed(msg, release)
+                if (!_dialogVisible.value) UpdateNotifier.notifyFailed(app, msg)
+            }
+        }
+    }
+
+    private fun deletePartFiles() {
+        scope.launch(Dispatchers.IO) { updatesDir()?.listFiles()?.forEach { if (it.name.endsWith(".part")) it.delete() } }
+    }
+
     fun cancelDownload() {
         pollJob?.cancel()
+        if (prefs.downloadEngine == ENGINE_STREAM) {
+            prefs.downloadEngine = "" // seen by the running download at its next chunk
+            runCatching { UpdateDownloadWorker.cancel(app) }
+            deletePartFiles()
+        }
         val id = prefs.downloadId
         if (id >= 0) runCatching { downloadManager.remove(id) }
         UpdateNotifier.cancel(app)
@@ -397,8 +571,13 @@ class UpdateManager private constructor(context: Context) {
         UpdateNotifier.cancel(app) // the progress; "ready" / "failed" replace it when they're due
         val file = snap.localUri?.let { Uri.parse(it).path }?.let(::File)
             ?: withContext(Dispatchers.IO) { File(updatesDir(), safeFileName(release)) }
+        onFileReady(release, file, if (snap.total > 0) snap.total else release.asset.sizeBytes)
+    }
+
+    /** The downloaded file (either engine): checksum and signature first, then ready to install. */
+    private suspend fun onFileReady(release: ReleaseInfo, file: File, total: Long) {
+        UpdateNotifier.cancel(app)
         try {
-            val total = if (snap.total > 0) snap.total else release.asset.sizeBytes
             _state.value = UpdateState.Downloading(release, total, total, 0, stage = DownloadStage.VERIFYING)
             withContext(Dispatchers.IO) { ApkInstaller.verify(app, file, release.asset.sha256) }
             _state.value = UpdateState.ReadyToInstall(release, file.absolutePath)
@@ -511,6 +690,20 @@ class UpdateManager private constructor(context: Context) {
 
     /** Restores an in-flight or finished download after process restart. Returns true if found. */
     private suspend fun restoreDownload(): Boolean {
+        if (prefs.downloadEngine == ENGINE_STREAM) {
+            val release = ReleaseCodec.decode(prefs.downloadRelease) ?: run { prefs.clearDownload(); return false }
+            silentFlow = false
+            if (!isNewer(release)) { prefs.clearDownload(); return false }
+            val target = withContext(Dispatchers.IO) { updatesDir()?.let { File(it, safeFileName(release)) } } ?: run { prefs.clearDownload(); return false }
+            if (withContext(Dispatchers.IO) { target.exists() }) {
+                scope.launch { onFileReady(release, target, target.length()) }
+                return true
+            }
+            val have = withContext(Dispatchers.IO) { File(target.path + ".part").length() }
+            _state.value = UpdateState.Downloading(release, have, release.asset.sizeBytes, 0, queued = true, stage = DownloadStage.STARTING)
+            UpdateDownloadWorker.enqueue(app) // KEEP: joins the work WorkManager already restarted
+            return true
+        }
         val id = prefs.downloadId
         val release = ReleaseCodec.decode(prefs.downloadRelease)
         if (id < 0 || release == null) return false
@@ -532,7 +725,7 @@ class UpdateManager private constructor(context: Context) {
     }
 
     private fun cleanupStaleApks() {
-        if (prefs.downloadId >= 0) return
+        if (prefs.downloadId >= 0 || prefs.downloadRelease != null) return
         // R15: listing and deleting files is disk I/O; StrictMode flagged it on the main thread at startup.
         scope.launch(Dispatchers.IO) { updatesDir()?.listFiles()?.forEach { it.delete() } }
     }
@@ -571,6 +764,20 @@ class UpdateManager private constructor(context: Context) {
     companion object {
         private const val APK_MIME = "application/vnd.android.package-archive"
         private const val POLL_MS = 400L
+        internal const val ENGINE_STREAM = "stream"
+        private const val STARTUP_DELAY_MIN_MS = 3_000L
+        private const val STARTUP_DELAY_MAX_MS = 20_000L
+
+        /** Updater task: an automatic check is due 6 h after the last good one, and not before a backoff ends. */
+        internal fun autoCheckDue(now: Long, lastCheckedAt: Long, nextAllowedAt: Long): Boolean =
+            now >= nextAllowedAt && (lastCheckedAt <= 0 || now < lastCheckedAt || now - lastCheckedAt >= UpdateConfig.AUTO_CHECK_INTERVAL_MS)
+
+        /** Updater task: wait after [failures] failed checks in a row: 15 min, 30, 1 h, … up to 6 h, ±20 % jitter. */
+        internal fun backoffMs(failures: Int, jitter01: Double): Long {
+            val base = (15L * 60 * 1000) shl (failures - 1).coerceIn(0, 5)
+            val capped = base.coerceAtMost(UpdateConfig.AUTO_CHECK_INTERVAL_MS)
+            return (capped * (0.8 + 0.4 * jitter01)).toLong()
+        }
         private const val SNOOZE_MS = 24L * 60 * 60 * 1000
         private const val IDLE_GRACE_MS = 15_000L
         private const val IDLE_RECHECK_MS = 60_000L

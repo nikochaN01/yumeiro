@@ -31,10 +31,16 @@ data class ApkAsset(
     val sha256: String?,
     /** Browser URL of the CI-generated `SHA256SUMS.txt` attached to the same release, if any. */
     val checksumsUrl: String? = null,
+    /** Updater task: extra download URLs tried before [browserUrl] (a Yumeiro mirror, when one is set). */
+    val mirrorUrls: List<String> = emptyList(),
 )
 
 /** Which channel answered the update check. */
-enum class UpdateSource { AUTHENTICATED, PUBLIC }
+enum class UpdateSource {
+    AUTHENTICATED, PUBLIC,
+    /** Updater task: Yumeiro's cached manifest (api.yumeiro.click/v1/updates/…), built from the same GitHub releases. */
+    MANIFEST,
+}
 
 /**
  * UPD-MSG-1: the real step inside a download. PREPARING = the app is still asking where the file is (nothing is
@@ -98,6 +104,7 @@ internal object ReleaseCodec {
         put("assetId", r.asset.id); put("assetName", r.asset.name); put("assetSize", r.asset.sizeBytes)
         put("assetApi", r.asset.apiUrl); put("assetUrl", r.asset.browserUrl); put("sha256", r.asset.sha256 ?: "")
         put("sums", r.asset.checksumsUrl ?: "")
+        put("mirrors", org.json.JSONArray(r.asset.mirrorUrls))
     }.toString()
 
     fun decode(json: String?): ReleaseInfo? = runCatching {
@@ -118,8 +125,9 @@ internal object ReleaseCodec {
                 browserUrl = o.optString("assetUrl"),
                 sha256 = o.optString("sha256").ifBlank { null },
                 checksumsUrl = o.optString("sums").ifBlank { null },
+                mirrorUrls = o.optJSONArray("mirrors")?.let { a -> List(a.length()) { a.optString(it) }.filter(String::isNotBlank) }.orEmpty(),
             ),
-            source = UpdateSource.valueOf(o.optString("source", UpdateSource.PUBLIC.name)),
+            source = runCatching { UpdateSource.valueOf(o.optString("source", UpdateSource.PUBLIC.name)) }.getOrDefault(UpdateSource.PUBLIC),
         )
     }.getOrNull()
 }

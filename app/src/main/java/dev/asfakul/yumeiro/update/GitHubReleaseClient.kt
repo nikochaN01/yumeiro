@@ -138,7 +138,7 @@ internal class GitHubReleaseClient(
      * the token is sent here only, so it never leaves the app process.
      */
     suspend fun resolveDownload(release: ReleaseInfo): ResolvedDownload = withContext(Dispatchers.IO) {
-        val useToken = release.source != UpdateSource.PUBLIC && token.isNotBlank()
+        val useToken = release.source == UpdateSource.AUTHENTICATED && token.isNotBlank()
         if (release.asset.apiUrl.isNotBlank()) {
             val viaApi = runCatching { signedAssetUrl(release.asset.apiUrl, useToken) }
             viaApi.getOrNull()?.let { return@withContext it }

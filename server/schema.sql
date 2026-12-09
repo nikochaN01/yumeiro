@@ -58,3 +58,12 @@ CREATE TABLE IF NOT EXISTS follow_changes (
   device_id TEXT PRIMARY KEY,
   at        INTEGER NOT NULL
 );
+-- Updater task: cached Stable/Beta update manifests (see migrations/0006_update_manifests.sql).
+CREATE TABLE IF NOT EXISTS update_manifests (
+  channel    TEXT PRIMARY KEY,
+  body       TEXT NOT NULL,
+  etag       TEXT NOT NULL,
+  gh_etag    TEXT,
+  checked_at INTEGER NOT NULL,
+  retry_at   INTEGER NOT NULL DEFAULT 0
+);

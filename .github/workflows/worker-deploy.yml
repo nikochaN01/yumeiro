@@ -1,0 +1,103 @@
+name: Worker deploy
+
+# Updater task: deploys the Cloudflare Worker (server/) with the repo secret CLOUDFLARE_API_TOKEN.
+# mode=probe (default) changes nothing: it prints the live deployment, the D1 migrations still needed and the live
+# endpoints. mode=deploy runs the server tests, applies missing D1 migrations, deploys, then measures the update
+# manifest. The token is passed only as an environment variable and is never printed.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe (read-only) or deploy"
+        type: choice
+        options: [probe, deploy]
+        default: probe
+  push:
+    branches: [claude-opus-5.5-updater]
+    paths: [".github/workflows/worker-deploy.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: worker-deploy
+  cancel-in-progress: false
+
+env:
+  # A push run (the branch before merge) uses this mode; a manual run uses the input.
+  PUSH_MODE: probe
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: server
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'probe' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Mode
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then echo "MODE=$PUSH_MODE" >> "$GITHUB_ENV"; fi
+      - name: Probe (read-only)
+        run: |
+          set -euo pipefail
+          API=https://api.cloudflare.com/client/v4
+          H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          ACC=$(curl -sf "$API/accounts" -H "$H" | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"][0]["id"])')
+          echo "CLOUDFLARE_ACCOUNT_ID=$ACC" >> "$GITHUB_ENV"
+          echo "::add-mask::$ACC"
+          echo "Live deployments (newest first):"
+          curl -sf "$API/accounts/$ACC/workers/scripts/yumeiro-cloud/deployments" -H "$H" | python3 -c '
+          import sys,json
+          r=json.load(sys.stdin)["result"]["deployments"][:5]
+          for d in r: print(" ", d.get("created_on"), d.get("source"), (d.get("annotations") or {}).get("workers/message",""))'
+          echo "Last server/ commits on this ref:"; git log -3 --format='  %cI %h %s' -- .
+          DB=$(sed -n 's/^database_id = "\([^"]*\)".*/\1/p' wrangler.toml)
+          q() { curl -sf -X POST "$API/accounts/$ACC/d1/database/$DB/query" -H "$H" -H 'content-type: application/json' \
+                 -d "$(python3 -c 'import json,sys;print(json.dumps({"sql":sys.argv[1]}))' "$1")" | python3 -c 'import sys,json;print(json.dumps(json.load(sys.stdin)["result"][0]["results"]))'; }
+          echo "D1 tables: $(q "SELECT group_concat(name) n FROM sqlite_master WHERE type='table'")"
+          for u in /v1/health /v1/updates/stable.json; do
+            curl -s -o /dev/null -w "  GET $u -> %{http_code} ttfb=%{time_starttransfer}s\n" "https://api.yumeiro.click$u" || true
+          done
+      - name: Test and typecheck
+        if: env.MODE == 'deploy'
+        run: |
+          npm ci --no-audit --no-fund
+          npm test
+          npm run typecheck
+      - name: D1 migration 0006 (update manifests) if missing
+        if: env.MODE == 'deploy'
+        run: npx wrangler d1 execute yumeiro --remote --file=migrations/0006_update_manifests.sql
+      - name: Deploy
+        if: env.MODE == 'deploy'
+        run: npx wrangler deploy --message "updater manifest ${GITHUB_SHA::8}"
+      - name: Measure the update manifest
+        if: env.MODE == 'deploy'
+        env:
+          UPDATE_REFRESH_TOKEN: ${{ github.token }}
+        run: |
+          set -u
+          sleep 5
+          echo "  refresh with the job token (shared Worker IPs are often over GitHub's anonymous limit):"
+          curl -s -X POST -H "X-GitHub-Token: $UPDATE_REFRESH_TOKEN" -w "\n  -> %{http_code}\n" https://api.yumeiro.click/v1/updates/refresh | cut -c1-200
+          for ch in stable beta; do
+            for i in 1 2 3; do
+              curl -s -D /tmp/h -o /tmp/b -w "  $ch #$i -> %{http_code} ttfb=%{time_starttransfer}s size=%{size_download}\n" "https://api.yumeiro.click/v1/updates/$ch.json"
+              grep -i -E '^(etag|x-yumeiro-cache|cache-control|cf-cache-status):' /tmp/h | sed 's/^/      /'
+            done
+            python3 -c 'import json;m=json.load(open("/tmp/b"));print("      tags:",{e:v["tag"] for e,v in m["editions"].items()})'
+            E=$(grep -i '^etag:' /tmp/h | cut -d' ' -f2- | tr -d '\r')
+            curl -s -o /dev/null -H "If-None-Match: $E" -w "  $ch conditional -> %{http_code} size=%{size_download}\n" "https://api.yumeiro.click/v1/updates/$ch.json"
+          done
+          curl -s -X POST -w "\n  anonymous refresh -> %{http_code}\n" https://api.yumeiro.click/v1/updates/refresh | cut -c1-200

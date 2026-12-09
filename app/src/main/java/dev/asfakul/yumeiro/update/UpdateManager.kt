@@ -411,15 +411,15 @@ class UpdateManager private constructor(context: Context) {
      */
     private suspend fun startStreamDownload(release: ReleaseInfo, silent: Boolean) {
         try {
-            // Refused before anything is queued, as on the DownloadManager path: only official links (GitHub, or the
-            // optional Yumeiro mirror) are ever handed to the downloader.
-            if (streamUrls(release.asset).isEmpty()) {
-                throw IllegalStateException("Update stopped: the download link isn't from the official Yumeiro release.")
-            }
             val name = safeFileName(release)
             withContext(Dispatchers.IO) {
                 val dir = updatesDir() ?: throw IllegalStateException("Storage is not available.")
                 dir.listFiles()?.forEach { if (it.name != "$name.part") it.delete() }
+            }
+            // Refused before anything is queued (old files already cleared), as on the DownloadManager path: only
+            // official links (GitHub, or the optional Yumeiro mirror) are ever handed to the downloader.
+            if (streamUrls(release.asset).isEmpty()) {
+                throw IllegalStateException("Update stopped: the download link isn't from the official Yumeiro release.")
             }
             prefs.clearDownload()
             prefs.downloadRelease = ReleaseCodec.encode(release)

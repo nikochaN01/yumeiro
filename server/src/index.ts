@@ -282,12 +282,17 @@ async function refreshManifests(env: Env, force = false): Promise<string> {
   if (!r.ok) return `github_${r.status}`;
   const releases = await r.json<GhRelease[]>();
   const sums = new Map<string, Map<string, string>>();
-  await Promise.all(neededTags(releases).map(async (rel) => {
-    const a = (rel.assets ?? []).find((x) => x.name === "SHA256SUMS.txt");
-    if (!a) return;
-    const s = await fetch(a.browser_download_url, { headers: { "user-agent": "yumeiro-cloud" } }).then((x) => (x.ok ? x.text() : "")).catch(() => "");
-    sums.set(rel.tag_name, parseSums(s.slice(0, 65536)));
-  }));
+  // Up to 3 rounds: when a picked release turns out incomplete (its SHA256SUMS.txt doesn't match its files), the
+  // next round picks the release before it and fetches that one's SHA256SUMS.txt.
+  for (let round = 0; round < 3; round++) {
+    const need = neededTags(releases, sums);
+    if (!need.length) break;
+    await Promise.all(need.map(async (rel) => {
+      const a = (rel.assets ?? []).find((x) => x.name === "SHA256SUMS.txt");
+      const s = a ? await fetch(a.browser_download_url, { headers: { "user-agent": "yumeiro-cloud" } }).then((x) => (x.ok ? x.text() : "")).catch(() => "") : "";
+      sums.set(rel.tag_name, parseSums(s.slice(0, 65536)));
+    }));
+  }
   const at = new Date(t * 1000);
   const stmts = [];
   for (const ch of ["stable", "beta"] as Channel[]) {

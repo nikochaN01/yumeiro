@@ -26,7 +26,7 @@ const MARKER = /<!--\s*versionCode:\s*(\d+)\s*-->/;
 const STABLE_TAG = /^[vV]\d/;
 export const BETA_PREFIX = "beta-v";
 
-export interface GhAsset { name: string; size: number; url: string; browser_download_url: string; digest?: string | null }
+export interface GhAsset { name: string; size: number; url: string; browser_download_url: string; digest?: string | null; state?: string }
 export interface GhRelease {
   tag_name: string; name?: string | null; body?: string | null; draft?: boolean; prerelease?: boolean;
   published_at?: string | null; html_url?: string; assets?: GhAsset[];
@@ -88,10 +88,24 @@ export function editionAssets(r: GhRelease, edition: Edition, sums: Map<string, 
 }
 
 /** Same rule as the app's GitHubReleaseClient.pickRelease: highest versionCode wins; list order breaks ties. */
-export function pick(releases: GhRelease[], channel: Channel, edition: Edition): GhRelease | null {
+/**
+ * A release is offered only when it is complete: every file uploaded, a SHA256SUMS.txt attached, and (once its text
+ * is known) every APK listed in it. A release caught half-way through its upload is skipped, so the manifest keeps
+ * pointing at the previous complete one instead of a partial list.
+ */
+export function isComplete(r: GhRelease, sums?: Map<string, string>): boolean {
+  const assets = r.assets ?? [];
+  if (assets.some((a) => a.state && a.state !== "uploaded")) return false;
+  if (!assets.some((a) => a.name === "SHA256SUMS.txt")) return false;
+  if (!sums) return true;
+  const apks = assets.filter((a) => a.name.toLowerCase().endsWith(".apk"));
+  return sums.size > 0 && apks.every((a) => sums.has(a.name)) && [...sums.keys()].every((n) => assets.some((a) => a.name === n));
+}
+
+export function pick(releases: GhRelease[], channel: Channel, edition: Edition, ok: (r: GhRelease) => boolean = () => true): GhRelease | null {
   let best: GhRelease | null = null; let bestCode = -Infinity;
   for (const r of releases) {
-    if (r.draft) continue;
+    if (r.draft || !ok(r)) continue;
     const beta = r.tag_name.startsWith(BETA_PREFIX);
     const stable = !beta && !r.prerelease && STABLE_TAG.test(r.tag_name);
     if (!(stable || (channel === "beta" && beta))) continue;
@@ -107,7 +121,7 @@ export function buildManifest(
 ): Manifest {
   const editions: Partial<Record<Edition, ManifestRelease>> = {};
   for (const e of ["phone", "tv"] as Edition[]) {
-    const r = pick(releases, channel, e);
+    const r = pick(releases, channel, e, (x) => isComplete(x, sumsByTag.get(x.tag_name)));
     if (!r) continue;
     const assets = editionAssets(r, e, sumsByTag.get(r.tag_name) ?? new Map(), mirror);
     if (!assets.length) continue;
@@ -129,10 +143,12 @@ export function buildManifest(
 }
 
 /** The releases whose SHA256SUMS.txt is needed (the ones a manifest will point at). */
-export function neededTags(releases: GhRelease[]): GhRelease[] {
+/** Releases whose SHA256SUMS.txt is needed: the picks, skipping releases already known to be incomplete. */
+export function neededTags(releases: GhRelease[], sumsByTag: Map<string, Map<string, string>> = new Map()): GhRelease[] {
   const set = new Map<string, GhRelease>();
   for (const c of ["stable", "beta"] as Channel[]) for (const e of ["phone", "tv"] as Edition[]) {
-    const r = pick(releases, c, e); if (r) set.set(r.tag_name, r);
+    const r = pick(releases, c, e, (x) => isComplete(x, sumsByTag.get(x.tag_name)));
+    if (r && !sumsByTag.has(r.tag_name)) set.set(r.tag_name, r);
   }
   return [...set.values()];
 }

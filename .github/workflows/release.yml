@@ -262,3 +262,8 @@ jobs:
             --notes-file dist/RELEASE_NOTES.md \
             --verify-tag \
             --latest
+
+      # Updater task: apps read the update manifest on api.yumeiro.click, built from this release. Refresh it now
+      # and check it lists this tag and that its file URLs answer.
+      - name: Update manifest serves this release
+        run: scripts/check-update-manifest.sh stable "${{ steps.version.outputs.tag }}"

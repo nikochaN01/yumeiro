@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import worker, { type Env } from "../src/index.ts";
-import { buildManifest, editionAssets, parseSums, pick, retryAfterS, type GhRelease } from "../src/updates.ts";
+import { buildManifest, editionAssets, isComplete, parseSums, pick, retryAfterS, type GhRelease } from "../src/updates.ts";
 
 const H = (c: string) => c.repeat(64);
 const asset = (name: string, digest: string | null, size = 100) => ({
@@ -19,7 +19,8 @@ const asset = (name: string, digest: string | null, size = 100) => ({
 const rel = (tag: string, code: number | null, assets: ReturnType<typeof asset>[], prerelease = false): GhRelease => ({
   tag_name: tag, name: `Yumeiro ${tag}`, body: `Notes for ${tag}${code ? `\n<!-- versionCode: ${code} -->` : ""}`, prerelease,
   published_at: "2026-12-09T00:00:00Z", html_url: `https://github.com/siamform/yumeiro/releases/tag/${tag}`,
-  assets: assets.map((a) => ({ ...a, browser_download_url: a.browser_download_url.replace("TAG", tag) })),
+  assets: (assets.some((a) => a.name === "SHA256SUMS.txt") ? assets : [...assets, asset("SHA256SUMS.txt", null)])
+    .map((a) => ({ ...a, browser_download_url: a.browser_download_url.replace("TAG", tag) })),
 });
 
 const STABLE = rel("v2.6.0", 26009000, [
@@ -87,7 +88,7 @@ function fakeEnv(): Env {
 
 /** Fake GitHub: counts release-list calls, answers 304 to a matching ETag, 403 when told to. */
 function fakeGitHub(list: GhRelease[]) {
-  const st = { calls: 0, etag: '"v1"', limited: false, list };
+  const st = { calls: 0, etag: '"v1"', limited: false, list, drop: "" };
   const real = globalThis.fetch;
   globalThis.fetch = (async (u: string | URL | Request, init?: RequestInit) => {
     const url = String(u instanceof Request ? u.url : u);
@@ -98,7 +99,13 @@ function fakeGitHub(list: GhRelease[]) {
       if (inm === st.etag) return new Response(null, { status: 304 });
       return new Response(JSON.stringify(st.list), { headers: { etag: st.etag } });
     }
-    if (url.endsWith("SHA256SUMS.txt")) return new Response(`${H("7")}  Yumeiro-TV-v2.6.0-arm64-v8a.tv.apk\n`);
+    if (url.endsWith("SHA256SUMS.txt")) {
+      // The real file lists every APK of its release; st.drop leaves one out (a release caught mid-upload).
+      const r = st.list.find((x) => url.includes(`/download/${x.tag_name}/`));
+      const lines = (r?.assets ?? []).filter((a) => a.name.endsWith(".apk") && a.name !== st.drop)
+        .map((a) => `${a.digest ? a.digest.slice(7) : H("7")}  ${a.name}`);
+      return new Response(lines.join("\n") + "\n");
+    }
     throw new Error("unexpected fetch " + url);
   }) as typeof fetch;
   return { st, restore: () => { globalThis.fetch = real; } };
@@ -143,6 +150,19 @@ test("refresh: conditional (304 keeps the manifest), at most one GitHub call per
     assert.equal(r3.result, "updated");
     assert.equal(r3.tags.stable.phone, "v2.6.1");
     assert.equal(r3.tags.stable.tv, "v2.6.0", "TV keeps the newest release that has a TV file");
+  } finally { gh.restore(); }
+});
+
+test("refresh: a release whose SHA256SUMS.txt doesn't cover all its files is skipped (no partial manifest)", async () => {
+  const NEW = rel("v2.6.1", 26019000, [asset("Yumeiro-v2.6.1.apk", H("1")), asset("Yumeiro-v2.6.1-arm64-v8a.apk", H("2"))]);
+  const gh = fakeGitHub([NEW, STABLE]);
+  gh.st.drop = "Yumeiro-v2.6.1-arm64-v8a.apk";
+  try {
+    const env = fakeEnv();
+    const m = await (await worker.fetch(get("/v1/updates/stable.json"), env)).json() as any;
+    assert.equal(m.editions.phone.tag, "v2.6.0", "the previous complete release stays");
+    const uploading = rel("v2.6.2", 26029000, [{ ...asset("Yumeiro-v2.6.2.apk", H("3")), state: "new" } as any]);
+    assert.equal(pick([uploading, STABLE], "stable", "phone", (x) => isComplete(x))?.tag_name, "v2.6.0", "a file still uploading");
   } finally { gh.restore(); }
 });
 

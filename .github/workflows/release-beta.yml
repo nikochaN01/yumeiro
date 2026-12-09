@@ -272,6 +272,12 @@ jobs:
             --prerelease \
             --latest=false
 
+      # Updater task: apps read the update manifest on api.yumeiro.click, built from this release. Refresh it now
+      # and check it lists this tag and that its file URLs answer.
+      - name: Update manifest serves this release
+        if: ${{ vars.YUMEIRO_BETA_PUBLISH == 'true' }}
+        run: scripts/check-update-manifest.sh beta "${{ steps.version.outputs.tag }}"
+
       # Only the newest Beta stays on the Releases page, so Stable and Beta are never confused.
       # Older Betas keep their git tags (version history and the next build's changelog use them).
       - name: Remove older Beta pre-releases (tags kept)

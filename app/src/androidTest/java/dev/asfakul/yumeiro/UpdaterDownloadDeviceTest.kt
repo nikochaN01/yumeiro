@@ -41,6 +41,8 @@ class UpdaterDownloadDeviceTest {
     @Volatile private var dropOnceAt = -1L
     @Volatile private var expireAfterDrop = false
     @Volatile private var dropped = false
+    private val signed = AtomicInteger(0)
+    private val issuedBeforeDrop: MutableSet<String> = java.util.Collections.synchronizedSet(HashSet())
 
     companion object {
         const val SIZE = 12L * 1024 * 1024
@@ -67,9 +69,18 @@ class UpdaterDownloadDeviceTest {
             val input = sock.getInputStream().bufferedReader()
             val lines = generateSequence { input.readLine() }.takeWhile { it.isNotEmpty() }.toList()
             requests.incrementAndGet()
+            val path = lines.firstOrNull()?.split(' ')?.getOrNull(1).orEmpty()
+            if (path == "/stable") {
+                // Like github.com/.../releases/download/…: a redirect to a NEW signed link every time.
+                val link = "/signed/${signed.incrementAndGet()}"
+                if (!dropped) issuedBeforeDrop += link
+                sock.getOutputStream().apply { write("HTTP/1.1 302 Found\r\nLocation: $link\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray()); flush() }
+                return@use
+            }
             val range = lines.firstOrNull { it.startsWith("Range:", true) }?.substringAfter("=")?.substringBefore("-")?.trim()?.toLongOrNull()
             val out = sock.getOutputStream()
-            if (dropped && expireAfterDrop) {
+            // After the drop, the link handed out before it has expired (the DownloadManager case uses one link only).
+            if (dropped && expireAfterDrop && (path == "/apk" || path in issuedBeforeDrop)) {
                 out.write("HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".toByteArray()); out.flush(); return@use
             }
             val start = range ?: 0L
@@ -92,7 +103,9 @@ class UpdaterDownloadDeviceTest {
 
     private data class Sample(val t: Long, val bytes: Long, val total: Long, val status: Int)
 
-    private fun metrics(engine: String, case: String, samples: List<Sample>, endStatus: String, file: File?) {
+    private data class Result(val firstByte: Long, val updates: Int, val maxGap: Long, val maxJump: Double, val done: Long, val end: String, val shaOk: Boolean)
+
+    private fun metrics(engine: String, case: String, samples: List<Sample>, endStatus: String, file: File?): Result {
         val t0 = samples.firstOrNull()?.t ?: 0L
         val firstByte = samples.firstOrNull { it.bytes > 0 }?.let { it.t - t0 } ?: -1
         var updates = 0; var maxGap = 0L; var maxJump = 0.0; var last: Sample? = null
@@ -105,7 +118,9 @@ class UpdaterDownloadDeviceTest {
         }
         val done = samples.lastOrNull()?.let { it.t - t0 } ?: -1
         val sha = file?.takeIf { it.exists() }?.let { f -> MessageDigest.getInstance("SHA-256").also { md -> f.inputStream().use { s -> val b = ByteArray(65536); while (true) { val n = s.read(b); if (n < 0) break; md.update(b, 0, n) } } }.digest().joinToString("") { "%02x".format(it) } }
-        log("UPD_METRIC engine=$engine case=$case firstByteMs=$firstByte updates=$updates maxGapMs=$maxGap maxJumpPct=${"%.1f".format(maxJump)} doneMs=$done end=$endStatus requests=${requests.get()} shaOk=${sha == expectedSha()}")
+        val r = Result(firstByte, updates, maxGap, maxJump, done, endStatus, sha == expectedSha())
+        log("UPD_METRIC engine=$engine case=$case firstByteMs=$firstByte updates=$updates maxGapMs=$maxGap maxJumpPct=${"%.1f".format(maxJump)} doneMs=$done end=$endStatus requests=${requests.get()} shaOk=${r.shaOk}")
+        return r
     }
 
     /** The current engine: Android's DownloadManager, polled like UpdateManager.pollDownload (read every 100 ms here). */
@@ -141,4 +156,43 @@ class UpdaterDownloadDeviceTest {
     @Test fun dm_b_dropAt40() { dropOnceAt = SIZE * 4 / 10; runDownloadManager("drop40", 90_000) }
 
     @Test fun dm_c_dropThenLinkExpired() { dropOnceAt = SIZE * 4 / 10; expireAfterDrop = true; runDownloadManager("expired", 90_000) }
+
+    /** The new engine (UpdateManager → UpdateDownloadWorker → ApkDownloader), on the stable URL that redirects. */
+    private fun runStream(case: String): Result {
+        val dir = File(ctx.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), "updates-test").apply { mkdirs() }
+        val target = File(dir, "stream-$case-${System.nanoTime()}.apk")
+        val samples = java.util.Collections.synchronizedList(ArrayList<Sample>())
+        samples += Sample(SystemClock.elapsedRealtime(), 0, SIZE, 0)
+        val dl = dev.asfakul.yumeiro.update.ApkDownloader(hostAllowed = { it.startsWith("http://127.0.0.1:${server.localPort}/") })
+        val status = try {
+            dl.download(listOf("http://127.0.0.1:${server.localPort}/stable"), target, SIZE, isCancelled = { false }) { p ->
+                samples += Sample(SystemClock.elapsedRealtime(), p.downloaded, p.total, 0)
+            }
+            "SUCCESS"
+        } catch (t: Throwable) { "FAILED(${t.javaClass.simpleName}: ${t.message})" }
+        val r = metrics("stream", case, samples.toList(), status, target)
+        target.delete()
+        return r
+    }
+
+    @Test fun st_a_steadyLink() {
+        val r = runStream("steady")
+        org.junit.Assert.assertEquals("SUCCESS", r.end); org.junit.Assert.assertTrue(r.shaOk)
+        org.junit.Assert.assertTrue("progress gap ${r.maxGap} ms", r.maxGap <= 600)
+        org.junit.Assert.assertTrue("progress jump ${r.maxJump} %", r.maxJump <= 2.0)
+    }
+
+    @Test fun st_b_dropAt40() {
+        dropOnceAt = SIZE * 4 / 10
+        val r = runStream("drop40")
+        org.junit.Assert.assertEquals("SUCCESS", r.end); org.junit.Assert.assertTrue(r.shaOk)
+        org.junit.Assert.assertTrue("resumed, did not start over: ${r.done} ms", r.done < 30_000)
+    }
+
+    @Test fun st_c_dropThenLinkExpired() {
+        dropOnceAt = SIZE * 4 / 10; expireAfterDrop = true
+        val r = runStream("expired")
+        org.junit.Assert.assertEquals("SUCCESS", r.end); org.junit.Assert.assertTrue(r.shaOk)
+        org.junit.Assert.assertTrue("a fresh link was asked for", signed.get() >= 2)
+    }
 }

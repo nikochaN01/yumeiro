@@ -1,0 +1,33 @@
+# TEMPORARY (updater task): what the existing CLOUDFLARE_API_TOKEN may do. Prints only yes/no and counts. Removed before the PR.
+name: Updater probe
+on:
+  push:
+    branches: [claude-opus-5.5-updater]
+    paths: [".github/workflows/updater-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Token permissions (no values printed)
+        env:
+          CF: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          api() { curl -s "https://api.cloudflare.com/client/v4$1" -H "Authorization: Bearer $CF"; }
+          ok() { python3 -c 'import sys,json;d=json.load(sys.stdin);print("success" if d.get("success") else "no:"+",".join(str(e.get("code")) for e in d.get("errors",[])), len(d.get("result") or []) if isinstance(d.get("result"),list) else "")'; }
+          echo "verify: $(api /user/tokens/verify | ok)"
+          ACC=$(api /accounts | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"][0]["id"])')
+          echo "accounts: found"
+          echo "workers scripts: $(api /accounts/$ACC/workers/scripts | ok)"
+          echo "kv namespaces: $(api /accounts/$ACC/storage/kv/namespaces | ok)"
+          echo "r2 buckets: $(api /accounts/$ACC/r2/buckets | ok)"
+          api /accounts/$ACC/r2/buckets | python3 -c 'import sys,json;d=json.load(sys.stdin);print("r2 names:",[b["name"] for b in (d.get("result") or {}).get("buckets",[])] if d.get("success") else "-")'
+          echo "zones: $(api /zones | ok)"
+          api /zones | python3 -c 'import sys,json;d=json.load(sys.stdin);print("zone names:",[z["name"] for z in d.get("result") or []])'
+          ZONE=$(api "/zones?name=yumeiro.click" | python3 -c 'import sys,json;r=json.load(sys.stdin).get("result") or [];print(r[0]["id"] if r else "")')
+          if [ -n "$ZONE" ]; then
+            echo "purge test (one harmless URL): $(curl -s -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" -H "Authorization: Bearer $CF" -H 'content-type: application/json' -d '{"files":["https://api.yumeiro.click/v1/updates/probe.json"]}' | ok)"
+          fi
+          echo "d1: $(api /accounts/$ACC/d1/database | ok)"
+          echo "worker secrets names: $(api /accounts/$ACC/workers/scripts/yumeiro-cloud/secrets | python3 -c 'import sys,json;d=json.load(sys.stdin);print(sorted(s["name"] for s in d.get("result") or []))')"

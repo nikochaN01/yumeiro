@@ -25,7 +25,7 @@ concurrency:
 
 env:
   # A push run (the branch before merge) uses this mode; a manual run uses the input.
-  PUSH_MODE: probe
+  PUSH_MODE: deploy
 
 jobs:
   worker:

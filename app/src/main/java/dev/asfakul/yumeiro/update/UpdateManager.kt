@@ -30,6 +30,13 @@ import java.io.File
 // Precompiled once (R15 audit): these ran a regex compile on every call.
 private val RX_UPDATEMANAGER_HOT_1 = Regex("[^A-Za-z0-9._-]")
 
+/** Updater task: hosts the streaming downloader may fetch from (GitHub release files, or the optional Yumeiro mirror). */
+internal fun isStreamHostAllowed(url: String): Boolean = TrustedSources.isGitHubDownloadHost(url) || UpdateConfig.isTrustedMirror(url)
+
+/** Updater task: the asset's official download links, mirror first; anything else is dropped. */
+internal fun streamUrls(asset: ApkAsset): List<String> =
+    (asset.mirrorUrls + asset.browserUrl + asset.apiUrl).filter { it.isNotBlank() && isStreamHostAllowed(it) }.distinct()
+
 /**
  * Process-wide coordinator for checking, downloading and installing updates from GitHub Releases.
  *
@@ -404,6 +411,11 @@ class UpdateManager private constructor(context: Context) {
      */
     private suspend fun startStreamDownload(release: ReleaseInfo, silent: Boolean) {
         try {
+            // Refused before anything is queued, as on the DownloadManager path: only official links (GitHub, or the
+            // optional Yumeiro mirror) are ever handed to the downloader.
+            if (streamUrls(release.asset).isEmpty()) {
+                throw IllegalStateException("Update stopped: the download link isn't from the official Yumeiro release.")
+            }
             val name = safeFileName(release)
             withContext(Dispatchers.IO) {
                 val dir = updatesDir() ?: throw IllegalStateException("Storage is not available.")
@@ -448,8 +460,13 @@ class UpdateManager private constructor(context: Context) {
             val have = withContext(Dispatchers.IO) { part.length() }
             _state.value = UpdateState.Downloading(release, have, size, 0, queued = true, stage = DownloadStage.STARTING)
         }
-        val urls = (release.asset.mirrorUrls + release.asset.browserUrl + release.asset.apiUrl).filter { it.isNotBlank() }.distinct()
-        val downloader = ApkDownloader(hostAllowed = { TrustedSources.isGitHubDownloadHost(it) || UpdateConfig.isTrustedMirror(it) })
+        val urls = streamUrls(release.asset)
+        if (urls.isEmpty()) {
+            prefs.clearDownload()
+            _state.value = UpdateState.Failed("Update stopped: the download link isn't from the official Yumeiro release.", release)
+            return
+        }
+        val downloader = ApkDownloader(hostAllowed = ::isStreamHostAllowed)
         var lastPct = -1
         val userCancelled = { prefs.downloadEngine != ENGINE_STREAM }
         try {

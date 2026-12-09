@@ -15,6 +15,10 @@ import {
 } from "./fcm.ts";
 import { apiSig, signRequest } from "./lastfm.ts";
 import { plan as hubPlan, shape as hubShape, shelves as hubShelves } from "./hub.ts";
+import {
+  CACHE_CONTROL, REFRESH_AFTER_S, REFRESH_MIN_GAP_S, buildManifest, etagOf, neededTags, parseSums, retryAfterS,
+  type Channel, type GhRelease,
+} from "./updates.ts";
 import { ANILIST, DEMOGRAPHICS, FORMATS, GENRES, SEARCH_QUERY, SORTS, STATUSES, TAGS_QUERY, plan as bsPlan, shape as bsShape, tagList as bsTags } from "./blacksource.ts";
 
 export interface Env {
@@ -43,6 +47,12 @@ export interface Env {
   HUB?: RateLimit;
   /** F14 BlackSource: per-IP limit on AniList lookups (cache hits are not counted). */
   BLACKSOURCE?: RateLimit;
+  /** Updater: "owner/repo" of the releases (default siamform/yumeiro). */
+  UPDATE_REPO?: string;
+  /** Updater: optional mirror base URL for APK files (e.g. an R2 public bucket); unset = GitHub files only. */
+  UPDATE_MIRROR_BASE?: string;
+  /** Updater (optional secret): read-only GitHub token for the Worker's release-list call (5000/h instead of 60/h). Never sent to apps. */
+  GITHUB_TOKEN?: string;
 }
 
 /** Airing nudges (UnifiedPush endpoints) or NOTIFY-1 direct copies of a broadcast (FCM ids). */
@@ -67,6 +77,9 @@ export default {
     try {
       if (url.pathname.startsWith("/v1/hub/") && req.method === "GET") return await hub(req, env, url, ctx);
       if (url.pathname.startsWith("/v1/blacksource/") && req.method === "GET") return await blacksource(req, env, url, ctx);
+      const upd = /^\/(?:v1\/)?updates\/(stable|beta)\.json$/.exec(url.pathname);
+      if (upd && (req.method === "GET" || req.method === "HEAD")) return await updatesGet(req, env, upd[1] as Channel, ctx);
+      if (url.pathname === "/v1/updates/refresh" && req.method === "POST") return await updatesRefresh(env);
       if (url.pathname === "/v1/health" && req.method === "GET") return await health(env);
       if (url.pathname === "/v1/devices" && req.method === "POST") return await register(req, env);
       if (url.pathname === "/v1/devices" && req.method === "DELETE") return await unregister(req, env);
@@ -83,6 +96,8 @@ export default {
   },
 
   async scheduled(ev: ScheduledController, env: Env): Promise<void> {
+    // Updater: keep the manifests fresh (one conditional GitHub call; a 304 costs nothing). Never blocks the airing job.
+    await refreshManifests(env).catch((e) => console.error("updates cron", e));
     await airingWakes(env);
     const d = new Date(ev.scheduledTime);
     if (d.getUTCHours() === 3 && d.getUTCMinutes() < 10) await prune(env);
@@ -192,6 +207,101 @@ async function lastfmSign(req: Request, env: Env): Promise<Response> {
   const r = signRequest(body, env.LASTFM_API_KEY);
   if ("error" in r) return fail(r.error === "too_large" ? 413 : r.error === "bad_params" ? 400 : 403, r.error);
   return json({ api_sig: apiSig(r.params, env.LASTFM_SHARED_SECRET) });
+}
+
+// ---- updates (updater task) ----
+
+interface ManifestRow { body: string; etag: string; gh_etag: string | null; checked_at: number; retry_at: number }
+
+const UPDATE_CACHE = (ch: Channel) => new Request(`https://updates.cache/v1/updates/${ch}.json`);
+
+function manifestResponse(req: Request, body: string, etag: string, hit: string): Response {
+  const headers = {
+    "content-type": "application/json", "cache-control": CACHE_CONTROL, etag, "x-content-type-options": "nosniff",
+    "x-yumeiro-cache": hit,
+  };
+  if (req.headers.get("if-none-match") === etag) return new Response(null, { status: 304, headers });
+  return new Response(req.method === "HEAD" ? null : body, { status: 200, headers });
+}
+
+/**
+ * GET /v1/updates/{stable,beta}.json: edge cache first (per data centre, 2 min), then the D1 copy (global). A copy
+ * older than 15 min is refreshed in the background; with no copy at all the first request builds it. Apps send
+ * If-None-Match and get 304 when nothing changed.
+ */
+async function updatesGet(req: Request, env: Env, ch: Channel, ctx?: ExecutionContext): Promise<Response> {
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const hit = await cache?.match(UPDATE_CACHE(ch)).catch(() => undefined);
+  if (hit) return manifestResponse(req, await hit.text(), hit.headers.get("etag") ?? "", "edge");
+  let row = await env.DB.prepare("SELECT body, etag, gh_etag, checked_at, retry_at FROM update_manifests WHERE channel = ?").bind(ch).first<ManifestRow>();
+  if (!row) {
+    await refreshManifests(env, true).catch((e) => console.error("updates first build", e));
+    row = await env.DB.prepare("SELECT body, etag, gh_etag, checked_at, retry_at FROM update_manifests WHERE channel = ?").bind(ch).first<ManifestRow>();
+    if (!row) return new Response(JSON.stringify({ error: "no_manifest" }), { status: 503, headers: { "content-type": "application/json", "retry-after": "120", "cache-control": "no-store" } });
+  } else if (now() - row.checked_at > REFRESH_AFTER_S) {
+    const p = refreshManifests(env).catch((e) => console.error("updates refresh", e));
+    if (ctx) ctx.waitUntil(p); else await p;
+  }
+  const put = cache?.put(UPDATE_CACHE(ch), new Response(row.body, { headers: { etag: row.etag, "cache-control": "public, max-age=120" } })).catch(() => undefined);
+  if (put && ctx) ctx.waitUntil(put);
+  return manifestResponse(req, row.body, row.etag, "d1");
+}
+
+/** POST /v1/updates/refresh (release workflow, no secret needed): one conditional GitHub call at most every 20 s. */
+async function updatesRefresh(env: Env): Promise<Response> {
+  const r = await refreshManifests(env);
+  const rows = await env.DB.prepare("SELECT channel, body FROM update_manifests").all<{ channel: string; body: string }>();
+  const tags: Record<string, Record<string, string>> = {};
+  for (const x of rows.results ?? []) {
+    const m = JSON.parse(x.body) as { editions: Record<string, { tag: string }> };
+    tags[x.channel] = Object.fromEntries(Object.entries(m.editions).map(([e, v]) => [e, v.tag]));
+  }
+  return json({ result: r, tags });
+}
+
+/**
+ * Builds both manifests from one GitHub release-list call. Conditional (If-None-Match): when nothing changed GitHub
+ * answers 304, which doesn't count against its rate limit. 403/429 park the refresh until GitHub's reset time.
+ */
+async function refreshManifests(env: Env, force = false): Promise<string> {
+  const t = now();
+  const meta = await env.DB.prepare("SELECT gh_etag, checked_at, retry_at FROM update_manifests WHERE channel = 'stable'").first<ManifestRow>();
+  if (meta && t < meta.retry_at) return "rate_limited";
+  if (meta && !force && t - meta.checked_at < REFRESH_MIN_GAP_S) return "fresh";
+  if (meta) await env.DB.prepare("UPDATE update_manifests SET checked_at = ?").bind(t).run(); // claim: parallel callers back off
+  const repo = env.UPDATE_REPO || "siamform/yumeiro";
+  const headers: Record<string, string> = { accept: "application/vnd.github+json", "user-agent": "yumeiro-cloud", "x-github-api-version": "2022-11-28" };
+  if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+  if (meta?.gh_etag) headers["if-none-match"] = meta.gh_etag;
+  const r = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`, { headers });
+  if (r.status === 304) return "not_modified";
+  if (r.status === 403 || r.status === 429) {
+    if (meta) await env.DB.prepare("UPDATE update_manifests SET retry_at = ?").bind(t + retryAfterS(r.headers, t)).run();
+    return "rate_limited";
+  }
+  if (!r.ok) return `github_${r.status}`;
+  const releases = await r.json<GhRelease[]>();
+  const sums = new Map<string, Map<string, string>>();
+  await Promise.all(neededTags(releases).map(async (rel) => {
+    const a = (rel.assets ?? []).find((x) => x.name === "SHA256SUMS.txt");
+    if (!a) return;
+    const s = await fetch(a.browser_download_url, { headers: { "user-agent": "yumeiro-cloud" } }).then((x) => (x.ok ? x.text() : "")).catch(() => "");
+    sums.set(rel.tag_name, parseSums(s.slice(0, 65536)));
+  }));
+  const at = new Date(t * 1000);
+  const stmts = [];
+  for (const ch of ["stable", "beta"] as Channel[]) {
+    const m = buildManifest(releases, ch, sums, at, env.UPDATE_MIRROR_BASE || undefined);
+    if (!Object.keys(m.editions).length) continue; // never replace a good manifest with an empty one
+    const body = JSON.stringify(m);
+    const etag = await etagOf(JSON.stringify({ ...m, generatedAt: "" })); // same files = same ETag (304 for apps)
+    stmts.push(env.DB.prepare(
+      "INSERT INTO update_manifests (channel, body, etag, gh_etag, checked_at, retry_at) VALUES (?, ?, ?, ?, ?, 0) " +
+      "ON CONFLICT(channel) DO UPDATE SET body = excluded.body, etag = excluded.etag, gh_etag = excluded.gh_etag, checked_at = excluded.checked_at, retry_at = 0",
+    ).bind(ch, body, etag, r.headers.get("etag"), t));
+  }
+  if (stmts.length) await env.DB.batch(stmts);
+  return "updated";
 }
 
 async function health(env: Env): Promise<Response> {

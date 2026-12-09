@@ -143,8 +143,24 @@ object OnlineErrors {
             chain.any { val t = it.message.orEmpty(); "Attempt to invoke" in t || "on a null object reference" in t ||
                 "org.apache.harmony" in t } || root.javaClass.name.startsWith("org.w3c.dom") ->
                 tr(R.string.extension_couldnt_read_page, "This extension couldn't read the site's page. Update the extension, or try another source")
+            // 9 Dec 2026 owner bug: a class of the app that failed to load showed only its minified name ("s72").
+            // A Java class name or an initializer failure is never a message for people.
+            isInternalLoadFailure(chain) -> fallback
             m.isNotBlank() -> m.take(160)
             else -> fallback
         }
+    }
+
+    /** True for an app class that failed to start (its static setup threw), or a load error whose text is only a class name. */
+    internal fun isInternalLoadFailure(chain: List<Throwable>): Boolean = chain.any { t ->
+        t is ExceptionInInitializerError ||
+            (t is NoClassDefFoundError && t.message.orEmpty().let { it.isBlank() || isMinifiedName(it) ||
+                it.startsWith("Could not initialize class") })
+    }
+
+    /** "s72" or "Ls72;": a minified class name, nothing a person could act on (an extension's real class names keep their text). */
+    private fun isMinifiedName(m: String): Boolean {
+        val n = m.removePrefix("L").removeSuffix(";")
+        return n.length in 1..6 && n.all { it.isLetterOrDigit() || it == '$' }
     }
 }

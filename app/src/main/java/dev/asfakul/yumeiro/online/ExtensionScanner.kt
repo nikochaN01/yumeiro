@@ -49,7 +49,7 @@ object ExtensionScanner {
         }
     }
 
-    private data class Rule(val level: Level, val title: String, val detail: String, val match: (Dex) -> Boolean)
+    internal data class Rule(val level: Level, val title: String, val detail: String, val match: (Dex) -> Boolean)
 
     /**
      * What a DEX file references, reduced to a set of normalised keys and their 64-bit fingerprints.
@@ -136,38 +136,46 @@ object ExtensionScanner {
         "Shows its own notifications or starts services" to longArrayOf(3300855383696586903L, -5614417512824944907L, -447133521103251304L, -7096003695154740569L),
     )
 
-    private fun rule(level: Level, title: String, detail: String, also: (Dex) -> Boolean = { false }): Rule {
-        val prints = PRINTS.getValue(title)
+    /**
+     * [key] is the English rule name that keys [PRINTS]; [title] is what the user reads (translated). Keying by the
+     * translated title broke the whole scanner in every other language: the lookup threw while this object loaded, so
+     * every later install failed with NoClassDefFoundError (shown as "s72" in the minified release, 9 Dec 2026).
+     */
+    private fun rule(level: Level, key: String, title: String, detail: String, also: (Dex) -> Boolean = { false }): Rule {
+        val prints = PRINTS.getValue(key)
         return Rule(level, title, detail) { it.has(prints) || also(it) }
     }
 
-    private val RULES = listOf(
-        rule(Level.DANGER, tr(R.string.runs_system_commands, "Runs system commands"), tr(R.string.can_start_shell_commands_on_your, "Can start shell commands on your phone (Runtime.exec / ProcessBuilder).")),
-        rule(Level.DANGER, tr(R.string.loads_hidden_code, "Loads hidden code"), tr(R.string.downloads_or_unpacks_extra_code_at, "Downloads or unpacks extra code at run time, which this check can't see.")),
-        rule(Level.DANGER, tr(R.string.loads_native_code, "Loads native code"), tr(R.string.loads_native_libraries_system_loadlibrary_system, "Loads native libraries (System.loadLibrary / System.load).")),
-        rule(Level.DANGER, tr(R.string.reads_or_sends_sms, "Reads or sends SMS"), tr(R.string.uses_the_sms_manager_or_sms, "Uses the SMS manager or SMS inbox.")),
-        rule(Level.DANGER, tr(R.string.reads_contacts_or_call_log, "Reads contacts or call log"), tr(R.string.reads_your_contacts_or_call_history, "Reads your contacts or call history.")),
-        rule(Level.DANGER, tr(R.string.tracks_location, "Tracks location"), tr(R.string.asks_android_for_your_location, "Asks Android for your location.")),
-        rule(Level.DANGER, tr(R.string.records_camera_or_microphone, "Records camera or microphone"), tr(R.string.uses_the_camera_or_records_audio, "Uses the camera or records audio.")),
-        rule(Level.DANGER, tr(R.string.installs_apps_or_controls_the_device, "Installs apps or controls the device"), tr(R.string.uses_the_app_installer_device_admin, "Uses the app installer, device admin or accessibility control.")),
-        rule(Level.DANGER, tr(R.string.reads_your_accounts, "Reads your accounts"), tr(R.string.lists_the_accounts_on_this_phone, "Lists the accounts on this phone.")),
-        rule(Level.DANGER, tr(R.string.crypto_miner, "Crypto miner"), tr(R.string.contains_crypto_mining_code_or_pool, "Contains crypto-mining code or pool addresses.")),
+    private val RULES = buildRules()
+
+    /** The rules in the app's current language (internal: a test builds them in every shipped language). */
+    internal fun buildRules(): List<Rule> = listOf(
+        rule(Level.DANGER, "Runs system commands", tr(R.string.runs_system_commands, "Runs system commands"), tr(R.string.can_start_shell_commands_on_your, "Can start shell commands on your phone (Runtime.exec / ProcessBuilder).")),
+        rule(Level.DANGER, "Loads hidden code", tr(R.string.loads_hidden_code, "Loads hidden code"), tr(R.string.downloads_or_unpacks_extra_code_at, "Downloads or unpacks extra code at run time, which this check can't see.")),
+        rule(Level.DANGER, "Loads native code", tr(R.string.loads_native_code, "Loads native code"), tr(R.string.loads_native_libraries_system_loadlibrary_system, "Loads native libraries (System.loadLibrary / System.load).")),
+        rule(Level.DANGER, "Reads or sends SMS", tr(R.string.reads_or_sends_sms, "Reads or sends SMS"), tr(R.string.uses_the_sms_manager_or_sms, "Uses the SMS manager or SMS inbox.")),
+        rule(Level.DANGER, "Reads contacts or call log", tr(R.string.reads_contacts_or_call_log, "Reads contacts or call log"), tr(R.string.reads_your_contacts_or_call_history, "Reads your contacts or call history.")),
+        rule(Level.DANGER, "Tracks location", tr(R.string.tracks_location, "Tracks location"), tr(R.string.asks_android_for_your_location, "Asks Android for your location.")),
+        rule(Level.DANGER, "Records camera or microphone", tr(R.string.records_camera_or_microphone, "Records camera or microphone"), tr(R.string.uses_the_camera_or_records_audio, "Uses the camera or records audio.")),
+        rule(Level.DANGER, "Installs apps or controls the device", tr(R.string.installs_apps_or_controls_the_device, "Installs apps or controls the device"), tr(R.string.uses_the_app_installer_device_admin, "Uses the app installer, device admin or accessibility control.")),
+        rule(Level.DANGER, "Reads your accounts", tr(R.string.reads_your_accounts, "Reads your accounts"), tr(R.string.lists_the_accounts_on_this_phone, "Lists the accounts on this phone.")),
+        rule(Level.DANGER, "Crypto miner", tr(R.string.crypto_miner, "Crypto miner"), tr(R.string.contains_crypto_mining_code_or_pool, "Contains crypto-mining code or pool addresses.")),
         Rule(Level.DANGER, tr(R.string.deletes_files_on_your_storage, "Deletes files on your storage"), tr(R.string.deletes_files_in_shared_storage_not, "Deletes files in shared storage (not just its own cache).")) {
             (it.method("Ljava/io/File;", "delete", "deleteRecursively") || it.ownerAny("Lkotlin/io/FilesKt") && it.str("deleteRecursively")) &&
                 (it.method("Landroid/os/Environment;", "getExternalStorageDirectory", "getExternalStoragePublicDirectory") || it.str("/sdcard/", "/storage/emulated/"))
         },
-        rule(Level.CAUTION, tr(R.string.reads_device_identifiers, "Reads device identifiers"), tr(R.string.reads_the_android_id_or_phone, "Reads the Android ID or phone details, which can identify your device.")) {
+        rule(Level.CAUTION, "Reads device identifiers", tr(R.string.reads_device_identifiers, "Reads device identifiers"), tr(R.string.reads_the_android_id_or_phone, "Reads the Android ID or phone details, which can identify your device.")) {
             it.method("Landroid/provider/Settings\$Secure;", "getString") && it.has(PRINTS.getValue("Android ID"))
         },
-        rule(Level.CAUTION, tr(R.string.lists_your_installed_apps, "Lists your installed apps"), tr(R.string.reads_which_apps_are_installed, "Reads which apps are installed.")),
-        rule(Level.CAUTION, tr(R.string.reads_the_clipboard, "Reads the clipboard"), tr(R.string.can_read_what_you_copied, "Can read what you copied.")),
-        rule(Level.CAUTION, tr(R.string.defines_code_at_run_time, "Defines code at run time"), tr(R.string.builds_classes_at_run_time_often, "Builds classes at run time (often a JavaScript engine for a site's player).")),
+        rule(Level.CAUTION, "Lists your installed apps", tr(R.string.lists_your_installed_apps, "Lists your installed apps"), tr(R.string.reads_which_apps_are_installed, "Reads which apps are installed.")),
+        rule(Level.CAUTION, "Reads the clipboard", tr(R.string.reads_the_clipboard, "Reads the clipboard"), tr(R.string.can_read_what_you_copied, "Can read what you copied.")),
+        rule(Level.CAUTION, "Defines code at run time", tr(R.string.defines_code_at_run_time, "Defines code at run time"), tr(R.string.builds_classes_at_run_time_often, "Builds classes at run time (often a JavaScript engine for a site's player).")),
         Rule(Level.CAUTION, tr(R.string.reaches_into_yumeiro_itself, "Reaches into Yumeiro itself"), tr(R.string.references_yumeiros_own_classes_which_extensions, "References Yumeiro's own classes, which extensions normally never do.")) {
             it.types.any { t -> t.startsWith("Ldev/asfakul/yumeiro/") } || it.str("dev.asfakul.yumeiro")
         },
-        rule(Level.CAUTION, tr(R.string.analytics_or_ad_trackers, "Analytics or ad trackers"), tr(R.string.contains_analytics_ad_network_addresses, "Contains analytics / ad-network addresses.")),
-        rule(Level.CAUTION, tr(R.string.javascript_bridge_in_a_web_page, "JavaScript bridge in a web page"), "Exposes code to web pages (addJavascriptInterface)."),
-        rule(Level.CAUTION, tr(R.string.shows_its_own_notifications_or_starts, "Shows its own notifications or starts services"), tr(R.string.posts_notifications_or_runs_background_work, "Posts notifications or runs background work.")),
+        rule(Level.CAUTION, "Analytics or ad trackers", tr(R.string.analytics_or_ad_trackers, "Analytics or ad trackers"), tr(R.string.contains_analytics_ad_network_addresses, "Contains analytics / ad-network addresses.")),
+        rule(Level.CAUTION, "JavaScript bridge in a web page", tr(R.string.javascript_bridge_in_a_web_page, "JavaScript bridge in a web page"), "Exposes code to web pages (addJavascriptInterface)."),
+        rule(Level.CAUTION, "Shows its own notifications or starts services", tr(R.string.shows_its_own_notifications_or_starts, "Shows its own notifications or starts services"), tr(R.string.posts_notifications_or_runs_background_work, "Posts notifications or runs background work.")),
     )
 
     private const val MAX_DEX = 48 * 1024 * 1024

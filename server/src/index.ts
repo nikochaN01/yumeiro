@@ -79,7 +79,7 @@ export default {
       if (url.pathname.startsWith("/v1/blacksource/") && req.method === "GET") return await blacksource(req, env, url, ctx);
       const upd = /^\/(?:v1\/)?updates\/(stable|beta)\.json$/.exec(url.pathname);
       if (upd && (req.method === "GET" || req.method === "HEAD")) return await updatesGet(req, env, upd[1] as Channel, ctx);
-      if (url.pathname === "/v1/updates/refresh" && req.method === "POST") return await updatesRefresh(env);
+      if (url.pathname === "/v1/updates/refresh" && req.method === "POST") return await updatesRefresh(req, env);
       if (url.pathname === "/v1/health" && req.method === "GET") return await health(env);
       if (url.pathname === "/v1/devices" && req.method === "POST") return await register(req, env);
       if (url.pathname === "/v1/devices" && req.method === "DELETE") return await unregister(req, env);
@@ -247,9 +247,16 @@ async function updatesGet(req: Request, env: Env, ch: Channel, ctx?: ExecutionCo
   return manifestResponse(req, row.body, row.etag, "d1");
 }
 
-/** POST /v1/updates/refresh (release workflow, no secret needed): one conditional GitHub call at most every 20 s. */
-async function updatesRefresh(env: Env): Promise<Response> {
-  const r = await refreshManifests(env);
+/**
+ * POST /v1/updates/refresh (release workflow, no stored secret): one conditional GitHub call at most every 20 s.
+ * Workers share outgoing IPs, so GitHub's anonymous 60/h limit is usually spent by others (measured after the first
+ * deploy: "rate_limited" on every try). The release workflow therefore sends its own short-lived Actions token in
+ * X-GitHub-Token; it is used for this one GitHub request only and is never stored or logged. The data still comes from
+ * api.github.com itself, so a caller can't change what the manifest says, only make it refresh sooner.
+ */
+async function updatesRefresh(req: Request, env: Env): Promise<Response> {
+  const tok = (req.headers.get("x-github-token") ?? "").trim();
+  const r = await refreshManifests(env, false, /^[A-Za-z0-9_]{20,255}$/.test(tok) ? tok : undefined);
   const rows = await env.DB.prepare("SELECT channel, body FROM update_manifests").all<{ channel: string; body: string }>();
   const tags: Record<string, Record<string, string>> = {};
   for (const x of rows.results ?? []) {
@@ -263,20 +270,21 @@ async function updatesRefresh(env: Env): Promise<Response> {
  * Builds both manifests from one GitHub release-list call. Conditional (If-None-Match): when nothing changed GitHub
  * answers 304, which doesn't count against its rate limit. 403/429 park the refresh until GitHub's reset time.
  */
-async function refreshManifests(env: Env, force = false): Promise<string> {
+async function refreshManifests(env: Env, force = false, callerToken?: string): Promise<string> {
   const t = now();
   const meta = await env.DB.prepare("SELECT gh_etag, checked_at, retry_at FROM update_manifests WHERE channel = 'stable'").first<ManifestRow>();
-  if (meta && t < meta.retry_at) return "rate_limited";
+  if (meta && t < meta.retry_at && !callerToken) return "rate_limited"; // a caller's token has its own limit
   if (meta && !force && t - meta.checked_at < REFRESH_MIN_GAP_S) return "fresh";
   if (meta) await env.DB.prepare("UPDATE update_manifests SET checked_at = ?").bind(t).run(); // claim: parallel callers back off
   const repo = env.UPDATE_REPO || "siamform/yumeiro";
   const headers: Record<string, string> = { accept: "application/vnd.github+json", "user-agent": "yumeiro-cloud", "x-github-api-version": "2022-11-28" };
-  if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+  const token = callerToken || env.GITHUB_TOKEN;
+  if (token) headers.authorization = `Bearer ${token}`;
   if (meta?.gh_etag) headers["if-none-match"] = meta.gh_etag;
   const r = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=30`, { headers });
   if (r.status === 304) return "not_modified";
   if (r.status === 403 || r.status === 429) {
-    if (meta) await env.DB.prepare("UPDATE update_manifests SET retry_at = ?").bind(t + retryAfterS(r.headers, t)).run();
+    if (meta && !callerToken) await env.DB.prepare("UPDATE update_manifests SET retry_at = ?").bind(t + retryAfterS(r.headers, t)).run();
     return "rate_limited";
   }
   if (!r.ok) return `github_${r.status}`;

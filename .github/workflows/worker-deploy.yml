@@ -25,7 +25,7 @@ concurrency:
 
 env:
   # A push run (the branch before merge) uses this mode; a manual run uses the input.
-  PUSH_MODE: deploy
+  PUSH_MODE: probe
 
 jobs:
   worker:
@@ -84,9 +84,13 @@ jobs:
         run: npx wrangler deploy --message "updater manifest ${GITHUB_SHA::8}"
       - name: Measure the update manifest
         if: env.MODE == 'deploy'
+        env:
+          UPDATE_REFRESH_TOKEN: ${{ github.token }}
         run: |
           set -u
           sleep 5
+          echo "  refresh with the job token (shared Worker IPs are often over GitHub's anonymous limit):"
+          curl -s -X POST -H "X-GitHub-Token: $UPDATE_REFRESH_TOKEN" -w "\n  -> %{http_code}\n" https://api.yumeiro.click/v1/updates/refresh | cut -c1-200
           for ch in stable beta; do
             for i in 1 2 3; do
               curl -s -D /tmp/h -o /tmp/b -w "  $ch #$i -> %{http_code} ttfb=%{time_starttransfer}s size=%{size_download}\n" "https://api.yumeiro.click/v1/updates/$ch.json"
@@ -96,4 +100,4 @@ jobs:
             E=$(grep -i '^etag:' /tmp/h | cut -d' ' -f2- | tr -d '\r')
             curl -s -o /dev/null -H "If-None-Match: $E" -w "  $ch conditional -> %{http_code} size=%{size_download}\n" "https://api.yumeiro.click/v1/updates/$ch.json"
           done
-          curl -s -X POST -w "\n  refresh -> %{http_code}\n" https://api.yumeiro.click/v1/updates/refresh
+          curl -s -X POST -w "\n  anonymous refresh -> %{http_code}\n" https://api.yumeiro.click/v1/updates/refresh | cut -c1-200

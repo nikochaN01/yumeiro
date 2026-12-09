@@ -182,6 +182,33 @@ test("refresh: GitHub 403 parks refreshes until its reset; apps keep getting the
   } finally { gh.restore(); }
 });
 
+test("refresh with the release workflow's token: goes through while the shared IP is parked; the token is used once, never stored", async () => {
+  const gh = fakeGitHub([STABLE]);
+  const real = globalThis.fetch; const seen: (string | null)[] = [];
+  globalThis.fetch = (async (u: string | URL | Request, init?: RequestInit) => {
+    const auth = new Headers(init?.headers).get("authorization");
+    if (String(u).includes("/releases?")) { seen.push(auth); if (auth === "Bearer ghs_releaseWorkflowToken1234") { const was = gh.st.limited; gh.st.limited = false; try { return await real(u, init); } finally { gh.st.limited = was; } } }
+    return real(u, init);
+  }) as typeof fetch;
+  try {
+    const env = fakeEnv();
+    await worker.fetch(get("/v1/updates/stable.json"), env);
+    gh.st.limited = true; gh.st.etag = '"v2"';
+    const db = (env.DB as any);
+    await db.prepare("UPDATE update_manifests SET checked_at = checked_at - 3600").run();
+    const post = (h: Record<string, string> = {}) => worker.fetch(new Request("https://api.yumeiro.click/v1/updates/refresh", { method: "POST", headers: h }), env);
+    assert.equal(((await (await post()).json()) as any).result, "rate_limited");
+    await db.prepare("UPDATE update_manifests SET checked_at = checked_at - 3600").run();
+    assert.equal(((await (await post({ "x-github-token": "ghs_releaseWorkflowToken1234" })).json()) as any).result, "updated", "token bypasses the park");
+    assert.equal(seen.at(-1), "Bearer ghs_releaseWorkflowToken1234");
+    const rows = await db.prepare("SELECT * FROM update_manifests").all();
+    assert.ok(!JSON.stringify(rows).includes("ghs_releaseWorkflowToken1234"), "token never stored");
+    await db.prepare("UPDATE update_manifests SET checked_at = checked_at - 3600").run();
+    await post({ "x-github-token": "bad token; drop table" });
+    assert.equal(seen.at(-1), null, "a malformed token isn't forwarded");
+  } finally { globalThis.fetch = real; gh.restore(); }
+});
+
 test("GET manifest: GitHub unreachable and no copy yet → 503 with Retry-After (the app then uses its GitHub fallback)", async () => {
   const real = globalThis.fetch;
   globalThis.fetch = (async () => new Response("down", { status: 502 })) as typeof fetch;

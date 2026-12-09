@@ -2,11 +2,13 @@
 # Updater task: after a release is published, make the update manifest (api.yumeiro.click/v1/updates/<channel>.json)
 # pick it up now (instead of at the next 10-minute cron), then check that it lists this tag for every edition the
 # release has, and that every listed file URL answers. Usage: check-update-manifest.sh <stable|beta> <tag>
-# Fails loudly (non-zero) when the manifest doesn't show the release within ~5 minutes. Needs no secret.
+# Fails loudly (non-zero) when the manifest doesn't show the release within ~5 minutes. No stored secret: the job's
+# short-lived Actions token (UPDATE_REFRESH_TOKEN) goes along so the Worker's GitHub call isn't blocked by the shared
+# Cloudflare IP's anonymous limit; the Worker uses it once and never stores it.
 set -euo pipefail
 CH="$1"; TAG="$2"; BASE="${YUMEIRO_CLOUD:-https://api.yumeiro.click}"
 for i in $(seq 1 30); do
-  curl -s -o /dev/null -X POST "$BASE/v1/updates/refresh" || true
+  curl -s -o /dev/null -X POST ${UPDATE_REFRESH_TOKEN:+-H "X-GitHub-Token: $UPDATE_REFRESH_TOKEN"} "$BASE/v1/updates/refresh" || true
   if curl -sf "$BASE/v1/updates/$CH.json" -o /tmp/manifest.json && python3 - "$TAG" <<'PY'
 import json, sys
 m = json.load(open("/tmp/manifest.json")); tag = sys.argv[1]

@@ -34,6 +34,9 @@ class ExtensionCompatDeviceTest {
             r.onFailure { t ->
                 // A host that is down is not a compatibility problem; anything else is.
                 if (generateSequence(t) { it.cause }.any { it is IOException }) Log.w("MTDeviceTest", "$name: download failed: $t")
+                // A safety hold is the scanner's decision about the author's latest build, not a compatibility
+                // problem (9 Dec 2026: Ultima's new build deletes files in /sdcard/Cloudstream3). Logged, not failed.
+                else if (t is ExtensionManager.HeldBack) Log.w("MTDeviceTest", "$name: held back by the safety check: ${t.message}")
                 else { failures += "$name: ${t.message}"; Log.e("MTDeviceTest", "$name failed", t) }
             }
         }

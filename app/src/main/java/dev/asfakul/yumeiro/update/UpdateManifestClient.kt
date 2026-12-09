@@ -13,6 +13,9 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
+private val SHA256_HEX = Regex("^[0-9a-f]{64}$")
+private val VERSION_CODE_MARKER = Regex("""<!--\s*versionCode:\s*(\d+)\s*-->""")
+
 /**
  * Updater task: reads Yumeiro's cached update manifest (`https://api.yumeiro.click/v1/updates/{stable,beta}.json`)
  * instead of calling the GitHub API from every app. The Worker builds it from the same GitHub releases (one GitHub call
@@ -85,8 +88,6 @@ internal class UpdateManifestClient(
         private const val TIMEOUT_MS = 10_000
         private const val MAX_BYTES = 256 * 1024
         private const val SCHEMA = 1
-        private val SHA256_HEX = Regex("^[0-9a-f]{64}$")
-        private val VERSION_CODE_MARKER = Regex("""<!--\s*versionCode:\s*(\d+)\s*-->""")
 
         fun retryAfterMs(header: String?): Long =
             (header?.trim()?.toLongOrNull()?.coerceIn(1, 3600) ?: 300L) * 1000L

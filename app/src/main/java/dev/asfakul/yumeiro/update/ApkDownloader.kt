@@ -14,6 +14,8 @@ import java.net.URL
 import java.util.concurrent.CancellationException
 import kotlin.random.Random
 
+private val CONTENT_RANGE = Regex("""bytes\s+(\d+)-""")
+
 /**
  * Updater task: Yumeiro's own resumable APK download (replaces the system DownloadManager for new downloads).
  *
@@ -213,6 +215,5 @@ internal class ApkDownloader(
         const val BACKOFF_START_MS = 1_000L
         const val BACKOFF_MAX_MS = 30_000L
         private const val RETRY_AFTER_MAX_MS = 120_000L
-        private val CONTENT_RANGE = Regex("""bytes\s+(\d+)-""")
     }
 }
